@@ -1,0 +1,26 @@
+# Pengaturan produksi. Caddy berjalan di jaringan Docker bernama "web".
+#
+#   docker compose -f docker-compose.prod.yml up -d --build   -> build dan jalankan (juga untuk update)
+#   docker compose -f docker-compose.prod.yml logs -f web     -> lihat log
+#   docker compose -f docker-compose.prod.yml down            -> hentikan
+
+services:
+  web:
+    build: .
+    image: mockup-ultracoffee:prod
+    container_name: mockup-ultracoffee
+    restart: always
+    # Sengaja tanpa "ports": aplikasi hanya bisa dibuka lewat Caddy (HTTPS).
+    networks:
+      - web
+    # Batas memori, karena server dipakai bersama aplikasi lain.
+    mem_limit: 512m
+    # Cabut hak akses yang tidak dibutuhkan aplikasi.
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+networks:
+  web:
+    external: true # sudah dibuat untuk Caddy dan aplikasi lain

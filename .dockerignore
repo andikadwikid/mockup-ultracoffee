@@ -1,0 +1,10 @@
+# File yang tidak perlu (atau tidak boleh) masuk ke image.
+node_modules
+.next
+.git
+.env*
+design
+*.md
+Dockerfile
+.dockerignore
+docker-compose*.yml
