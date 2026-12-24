@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ULTRA COFFEE — Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+<style>
+body{margin:0}
+.hm-w{max-width:1440px;margin:0 auto;padding-inline:40px;box-sizing:border-box}
+.hm-h1{font-size:min(calc((100cqi - 80px)/6.65),206px)}
+.hm-h1 span{display:block;white-space:nowrap}
+.hm-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px}
+.hm-htx{flex-direction:column}
+.hm-h2{font-size:88px}
+.hm-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.hm-or{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:end;height:500px}
+.hm-story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.hm-storytx{padding:96px 80px 96px 40px}
+.hm-pri:hover{background:#132034!important;color:#FFF6DB!important}
+.hm-sec:hover{background:#132034!important;color:#FFF6DB!important}
+.hm-tile:hover{background:#F9A21B!important;color:#132034!important}
+.hm-root a:focus-visible{outline:3px solid #132034;outline-offset:3px}
+@container (max-width:1000px){.hm-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}.hm-h2{font-size:72px}.hm-storytx{padding:64px 40px}.hm-or{gap:8px}.hm-on{font-size:26px!important}.hm-tile{padding:14px 12px!important}.hm-hero{grid-template-columns:minmax(0,1fr)}.hm-htx{flex-direction:row;align-items:end}}
+@container (max-width:700px){.hm-w{padding-inline:20px}.hm-h1{font-size:16cqi}.hm-h1 i{display:block}.hm-hero,.hm-story{grid-template-columns:minmax(0,1fr);gap:28px}.hm-story{gap:0}.hm-h2{font-size:52px}.hm-cards{gap:32px 12px}.hm-storytx{padding:56px 20px}.hm-or{grid-template-columns:minmax(0,1fr);height:auto}.hm-htx{flex-direction:column;align-items:stretch}.hm-tile{padding:20px!important;height:auto!important;min-height:112px;width:var(--w)}.hm-on{font-size:40px!important}.hm-cta{width:100%}}
+</style>
+</helmet>
+<div class="hm-root" style="container-type: inline-size; background: #FFF6DB; color: #132034; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.55">
+<dc-import name="SiteHeader" active="home" count="{{ count }}" sfx="{{ sfx }}" hint-size="100%,73px"></dc-import>
+<main>
+<section class="hm-w" style="padding-top: 44px; padding-bottom: 96px">
+<h1 class="hm-h1" style="margin: 0 0 36px -0.03em; font-weight: 900; font-stretch: 62%; line-height: 0.84; letter-spacing: -0.012em; word-spacing: 0.08em; text-transform: uppercase"><span>Good <i style="font-style: normal">coffee.</i></span><span>No <i style="font-style: normal">compromise.</i></span></h1>
+<div class="hm-hero">
+<div class="hm-htx" style="display: flex; justify-content: space-between; gap: 32px">
+<p style="margin: 0; max-width: 34ch; font-size: 20px; line-height: 1.5; text-wrap: pretty">ULTRA COFFEE roasts single-origin beans from five Indonesian highlands. Pick an origin, pick a roast, and we send it whole or ground for the way you brew.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="hm-pri hm-cta" href="{{ l.shop }}" style="display: flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 56px; padding: 0 28px; border-radius: 4px; background: #F9A21B; color: #132034; font-size: 17px; font-weight: 700; text-decoration: none">Explore Coffee</a>
+<a class="hm-sec hm-cta" href="#story" style="display: flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 56px; padding: 0 28px; border: 1.5px solid #132034; border-radius: 4px; color: #132034; font-size: 17px; font-weight: 700; text-decoration: none">Discover Our Story</a>
+</div>
+</div>
+<img src="/images/hero.webp" alt="Three bags of ULTRA COFFEE, Mandailing, Gayo and Toraja, on an orange surface with scattered beans" style="display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 4px; background: #F9A21B">
+</div>
+</section>
+
+<section style="border-top: 1px solid #E8DEBD">
+<div class="hm-w" style="padding-top: 88px; padding-bottom: 112px">
+<div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 44px">
+<h2 class="hm-h2" style="margin: 0; font-weight: 900; font-stretch: 62%; line-height: 0.88; word-spacing: 0.06em; text-transform: uppercase">Start with these</h2>
+<a href="{{ l.shop }}" style="display: flex; align-items: center; min-height: 44px; color: #132034; font-weight: 700; text-decoration: underline; text-decoration-color: #F9A21B; text-decoration-thickness: 3px; text-underline-offset: 6px">See all coffee</a>
+</div>
+<div class="hm-cards">
+<sc-for list="{{ featured }}" as="p" hint-placeholder-count="4">
+<dc-import name="ProductCard" p="{{ p }}" href="{{ l.product }}" on-add="{{ add }}" hint-size="100%,590px"></dc-import>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="background: #132034; color: #FFF6DB">
+<div class="hm-w" style="padding-top: 104px; padding-bottom: 104px">
+<div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 40px; margin-bottom: 56px">
+<h2 class="hm-h2" style="margin: 0; font-weight: 900; font-stretch: 62%; line-height: 0.88; word-spacing: 0.06em; text-transform: uppercase">Five origins,<br>by altitude</h2>
+<p style="margin: 0; max-width: 40ch; color: #C9CDD2">The higher it grows, the slower the cherry ripens. Bigger blocks mean higher farms, and usually a brighter cup.</p>
+</div>
+<div class="hm-or">
+<a class="hm-tile" href="{{ l.shop }}" style="--w: 78%; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; box-sizing: border-box; height: 74%; padding: 20px; border-radius: 4px; background: #FFF6DB; color: #132034; text-decoration: none"><span class="hm-on" style="font-size: 46px; font-weight: 900; font-stretch: 62%; line-height: 0.9; word-spacing: 0.08em; text-transform: uppercase">Mandailing</span><span style="font-size: 15px; line-height: 1.45"><strong style="display: block; font-weight: 800">1.000–1.500 masl</strong>North Sumatra. Dark chocolate, cedar.</span></a>
+<a class="hm-tile" href="{{ l.shop }}" style="--w: 82%; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; box-sizing: border-box; height: 80%; padding: 20px; border-radius: 4px; background: #FFF6DB; color: #132034; text-decoration: none"><span class="hm-on" style="font-size: 46px; font-weight: 900; font-stretch: 62%; line-height: 0.9; word-spacing: 0.08em; text-transform: uppercase">Kintamani</span><span style="font-size: 15px; line-height: 1.45"><strong style="display: block; font-weight: 800">1.100–1.600 masl</strong>Bali. Mandarin, honey.</span></a>
+<a class="hm-tile" href="{{ l.shop }}" style="--w: 88%; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; box-sizing: border-box; height: 86%; padding: 20px; border-radius: 4px; background: #FFF6DB; color: #132034; text-decoration: none"><span class="hm-on" style="font-size: 46px; font-weight: 900; font-stretch: 62%; line-height: 0.9; word-spacing: 0.08em; text-transform: uppercase">Flores</span><span style="font-size: 15px; line-height: 1.45"><strong style="display: block; font-weight: 800">1.200–1.700 masl</strong>Bajawa. Hazelnut, cocoa.</span></a>
+<a class="hm-tile" href="{{ l.shop }}" style="--w: 92%; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; box-sizing: border-box; height: 91%; padding: 20px; border-radius: 4px; background: #FFF6DB; color: #132034; text-decoration: none"><span class="hm-on" style="font-size: 46px; font-weight: 900; font-stretch: 62%; line-height: 0.9; word-spacing: 0.08em; text-transform: uppercase">Gayo</span><span style="font-size: 15px; line-height: 1.45"><strong style="display: block; font-weight: 800">1.200–1.750 masl</strong>Aceh. Strawberry, brown sugar.</span></a>
+<a class="hm-tile" href="{{ l.shop }}" style="--w: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; box-sizing: border-box; height: 100%; padding: 20px; border-radius: 4px; background: #F9A21B; color: #132034; text-decoration: none"><span class="hm-on" style="font-size: 46px; font-weight: 900; font-stretch: 62%; line-height: 0.9; word-spacing: 0.08em; text-transform: uppercase">Toraja</span><span style="font-size: 15px; line-height: 1.45"><strong style="display: block; font-weight: 800">1.400–1.900 masl</strong>South Sulawesi. Clove, stone fruit.</span></a>
+</div>
+</div>
+</section>
+
+<section id="story" class="hm-story" style="background: #FFFFFF">
+<img src="/images/story.webp" alt="A cup of black coffee seen from above on an orange surface" style="display: block; width: 100%; height: 100%; min-height: 360px; max-height: 760px; object-fit: cover; background: #F9A21B">
+<div class="hm-storytx" style="display: flex; flex-direction: column; justify-content: center; gap: 28px">
+<h2 class="hm-h2" style="margin: 0; font-weight: 900; font-stretch: 62%; line-height: 0.88; word-spacing: 0.06em; text-transform: uppercase; text-wrap: balance">One bag. One origin. One roast.</h2>
+<p style="margin: 0; max-width: 52ch; font-size: 19px; text-wrap: pretty">ULTRA COFFEE sells Indonesian coffee the plain way. Each bag holds beans from a single origin, and the front says what they are in letters you can read from across the kitchen.</p>
+<p style="margin: 0; max-width: 52ch; font-size: 19px; text-wrap: pretty">The color tells you the roast before you read a word: cream is light, orange is medium, navy is dark. The higher the circle sits on the bag, the higher the farm.</p>
+</div>
+</section>
+</main>
+<dc-import name="SiteFooter" sfx="{{ sfx }}" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"sfx":{"editor":null},"$preview":{"width":1440,"height":4060}}'>
+class Component extends DCLogic {
+state = { extra: 0 };
+renderVals() {
+const s = this.props.sfx ?? '';
+const f = (n) => n + s + '.dc.html';
+const P = (name, origin, roast, price, img) => ({ name, origin, roast, price, img });
+return {
+sfx: s,
+l: { shop: f('Shop'), product: f('Product') },
+count: 3 + this.state.extra,
+add: () => this.setState({ extra: this.state.extra + 1 }),
+featured: [
+P('Gayo Natural', 'Gayo, Aceh', 'Light', 'Rp 118.000', '/images/pack-gayo-natural.webp'),
+P('Toraja Sapan', 'Toraja, South Sulawesi', 'Medium', 'Rp 112.000', '/images/pack-toraja-sapan.webp'),
+P('Mandailing Grade 1', 'Mandailing, North Sumatra', 'Dark', 'Rp 95.000', '/images/pack-mandailing-g1.webp'),
+P('Flores Bajawa', 'Flores, East Nusa Tenggara', 'Medium', 'Rp 102.000', '/images/pack-flores-bajawa.webp')
+]
+};
+}
+}
+</script>
+</body>
+</html>

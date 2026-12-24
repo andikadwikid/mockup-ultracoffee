@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site header</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+<style>
+body{margin:0}
+.sh-bar{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px;padding-inline:40px;max-width:1440px;margin:0 auto;box-sizing:border-box}
+.sh-nav{display:flex;gap:36px}
+.sh-link{display:flex;align-items:center;height:44px;border-bottom:3px solid transparent;border-top:3px solid transparent;box-sizing:border-box}
+.sh-link:hover{border-bottom-color:#F9A21B}
+.sh-burger,.sh-drop{display:none}
+.sh-root a:focus-visible,.sh-root button:focus-visible{outline:3px solid #132034;outline-offset:2px}
+@container (max-width:760px){.sh-bar{padding-inline:20px;height:64px}.sh-nav{display:none}.sh-burger{display:flex}.sh-drop{display:flex}}
+</style>
+</helmet>
+<header class="sh-root" style="container-type: inline-size; background: #FFF6DB; color: #132034; border-bottom: 1px solid #E8DEBD; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif">
+<div class="sh-bar">
+<a href="{{ l.home }}" aria-label="ULTRA COFFEE, home" style="font-size: 27px; font-weight: 900; font-stretch: 75%; letter-spacing: -0.01em; word-spacing: 0.04em; line-height: 1; color: #132034; text-decoration: none; white-space: nowrap; padding: 10px 0">ULTRA COFFEE</a>
+<nav class="sh-nav" aria-label="Main">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="4">
+<a class="sh-link" href="{{ n.href }}" aria-current="{{ n.cur }}" style="font-size: 15px; font-weight: 600; color: #132034; text-decoration: none; {{ n.line }}">{{ n.label }}</a>
+</sc-for>
+</nav>
+<div style="display: flex; align-items: center; gap: 4px">
+<a href="{{ l.cart }}" aria-label="{{ cartLabel }}" style="display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; height: 44px; color: #132034; text-decoration: none">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-1.2 12H5.2L4 8Z"></path><path d="M8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5"></path></svg>
+<span style="min-width: 24px; height: 24px; box-sizing: border-box; padding: 0 6px; border-radius: 4px; background: #F9A21B; font-size: 14px; font-weight: 800; line-height: 24px; text-align: center">{{ count }}</span>
+</a>
+<button class="sh-burger" type="button" aria-label="Menu" aria-expanded="{{ open }}" onClick="{{ toggle }}" style="align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; background: none; color: #132034; cursor: pointer">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 8h18M3 16h18"></path></svg>
+</button>
+</div>
+</div>
+<sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
+<nav class="sh-drop" aria-label="Mobile menu" style="flex-direction: column; padding: 4px 20px 20px; border-top: 1px solid #E8DEBD">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="4">
+<a href="{{ n.href }}" style="padding: 12px 0; font-size: 34px; font-weight: 900; font-stretch: 62%; line-height: 1; word-spacing: 0.08em; text-transform: uppercase; color: #132034; text-decoration: none">{{ n.label }}</a>
+</sc-for>
+</nav>
+</sc-if>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","shop","none"],"default":"home"},"count":{"editor":"int","default":3},"sfx":{"editor":null},"$preview":{"width":1440,"height":73}}'>
+class Component extends DCLogic {
+state = { open: false };
+renderVals() {
+const s = this.props.sfx ?? '';
+const f = (n) => n + s + '.dc.html';
+const a = this.props.active ?? 'home';
+const count = this.props.count ?? 3;
+const mk = (id, label, href) => ({ label, href, cur: a === id ? 'page' : 'false', line: a === id ? 'border-bottom-color: #132034' : '' });
+return {
+l: { home: f('Main'), cart: f('Cart') },
+nav: [mk('home', 'Home', f('Main')), mk('shop', 'Shop', f('Shop')), mk('about', 'About', a === 'home' ? '#story' : f('Main')), mk('contact', 'Contact', '#contact')],
+count, cartLabel: 'Shopping cart, ' + count + ' items',
+open: this.state.open, toggle: () => this.setState({ open: !this.state.open })
+};
+}
+}
+</script>
+</body>
+</html>

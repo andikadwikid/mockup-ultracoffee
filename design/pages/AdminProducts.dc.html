@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ULTRA COFFEE Admin — Products</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+<style>
+body{margin:0}
+.ap-shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:1080px}
+.ap-main{padding:36px 40px 64px;box-sizing:border-box;max-width:1360px}
+.ap-l{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.ap-in{width:100%;height:46px;box-sizing:border-box;padding:0 12px;border:1.5px solid #8B8672;border-radius:4px;background:#FFFFFF;color:#132034;font:500 15px Archivo,Arial,sans-serif}
+.ap-t{border-collapse:separate;border-spacing:0;overflow:clip}
+.ap-t th,.ap-t td{padding:12px;text-align:left;border-bottom:1px solid #E4DFD2}
+.ap-t thead th{padding-block:14px;border-bottom:1.5px solid #132034}
+.ap-t tbody tr:last-child th,.ap-t tbody tr:last-child td{border-bottom:0}
+.ap-t tbody tr:hover th,.ap-t tbody tr:hover td{background:#FFF6DB}
+.ap-b:hover{background:#132034!important;color:#FFF6DB!important}
+.ap-root a:focus-visible,.ap-root button:focus-visible,.ap-root input:focus-visible,.ap-root select:focus-visible{outline:3px solid #132034;outline-offset:2px}
+@container (max-width:1100px){.ap-shell{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.ap-main{padding:28px 24px 56px}.ap-t th,.ap-t td{padding-inline:8px}}
+</style>
+</helmet>
+<div class="ap-root" style="container-type: inline-size; position: relative; background: #F5F2E9; color: #132034; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-size: 15px; line-height: 1.45">
+<div class="ap-shell">
+<dc-import name="AdminNav" active="products" hint-size="100%,100%"></dc-import>
+<main class="ap-main">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-bottom: 28px">
+<h1 style="margin: 0; font-size: 56px; font-weight: 900; font-stretch: 62%; line-height: 0.9; text-transform: uppercase">Products</h1>
+<a class="ap-b" href="AdminProductNew.dc.html" style="display: flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 4px; background: #F9A21B; color: #132034; font-size: 16px; font-weight: 800; text-decoration: none">Add Product</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-bottom: 20px">
+<label class="ap-l" style="flex: 1 1 280px">Search<input class="ap-in" type="search" placeholder="Product or origin" value="{{ q }}" onInput="{{ setQ }}"></label>
+<label class="ap-l" style="flex: 0 1 190px">Roast level<select class="ap-in" value="{{ roast }}" onChange="{{ setRoast }}"><option value="All">All roasts</option><option value="Light">Light</option><option value="Medium">Medium</option><option value="Dark">Dark</option></select></label>
+<label class="ap-l" style="flex: 0 1 190px">In the shop<select class="ap-in" value="{{ vis }}" onChange="{{ setVis }}"><option value="All">Visible and hidden</option><option value="on">Visible only</option><option value="off">Hidden only</option></select></label>
+</div>
+<sc-if value="{{ msg }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0 0 16px; padding: 14px 16px; border-radius: 4px; background: #132034; color: #FFF6DB; font-weight: 600">{{ msg }}</p></sc-if>
+<section style="padding: 0 12px 12px; border-radius: 4px; background: #FFFFFF">
+<div style="overflow-x: auto">
+<table class="ap-t" style="width: 100%; min-width: 900px">
+<thead><tr><th scope="col" style="width: 27%; font-weight: 700">Product</th><th scope="col" style="width: 12%; font-weight: 700">Roast</th><th scope="col" style="width: 21%; font-weight: 700">Price</th><th scope="col" style="width: 15%; font-weight: 700">Available</th><th scope="col" style="width: 9%; font-weight: 700">In shop</th><th scope="col" style="width: 16%; font-weight: 700">Actions</th></tr></thead>
+<tbody>
+<sc-for list="{{ rows }}" as="p" hint-placeholder-count="9">
+<tr>
+<th scope="row"><div style="display: flex; align-items: center; gap: 14px"><img src="{{ p.img }}" alt="" style="flex: none; width: 48px; height: 60px; object-fit: contain"><span style="font-size: 16px; font-weight: 700">{{ p.name }}<span style="display: block; font-size: 15px; font-weight: 400; color: #4A5466">{{ p.region }}</span></span></div></th>
+<td><span style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="flex: none; width: 12px; height: 12px; box-sizing: border-box; border: 1.5px solid #132034; background: {{ p.sw }}"></span><span>{{ p.roast }}</span></span></td>
+<td><span style="font-weight: 700; white-space: nowrap">{{ p.price }}</span><span style="display: block; color: #4A5466">{{ p.sizes }}</span></td>
+<td><span style="font-weight: 700">{{ p.stock }}</span><sc-if value="{{ p.low }}" hint-placeholder-val="{{ false }}"><a href="AdminStock.dc.html" style="display: block; color: #132034; text-underline-offset: 3px">{{ p.low }}</a></sc-if></td>
+<td><button type="button" role="switch" aria-checked="{{ p.on }}" aria-label="{{ p.visAria }}" onClick="{{ p.flip }}" style="display: flex; align-items: center; height: 44px; padding: 0; border: 0; background: none; cursor: pointer"><span style="display: flex; justify-content: {{ p.side }}; width: 48px; height: 26px; box-sizing: border-box; padding: 3px; border: 1.5px solid #132034; border-radius: 4px; background: {{ p.track }}"><span style="width: 17px; height: 17px; border-radius: 2px; background: {{ p.knob }}"></span></span></button></td>
+<td><div style="display: flex; gap: 8px"><a class="ap-b" href="AdminProduct.dc.html" aria-label="{{ p.editAria }}" style="display: flex; align-items: center; height: 44px; padding: 0 14px; box-sizing: border-box; border: 1.5px solid #132034; border-radius: 4px; color: #132034; font-weight: 700; text-decoration: none">Edit</a><button class="ap-b" type="button" aria-label="{{ p.delAria }}" onClick="{{ p.ask }}" style="height: 44px; padding: 0 12px; border: 0; border-radius: 4px; background: transparent; color: #132034; font: 700 15px Archivo, Arial, sans-serif; cursor: pointer">Delete</button></div></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<sc-if value="{{ none }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 48px 12px; font-size: 17px">No products match. Try another name or show all roasts.</p></sc-if>
+</section>
+<p aria-live="polite" style="margin: 16px 0 0; color: #4A5466">{{ countLabel }}</p>
+</main>
+</div>
+<sc-if value="{{ asking }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 5; background: rgba(19, 32, 52, 0.62)">
+<div role="alertdialog" aria-modal="true" aria-labelledby="ap-dt" aria-describedby="ap-dd" style="position: sticky; top: 220px; width: min(480px, 88%); box-sizing: border-box; margin: 220px auto 0; padding: 32px; border-radius: 4px; background: #FFFFFF; font-size: 16px">
+<h2 id="ap-dt" style="margin: 0 0 12px; font-size: 40px; font-weight: 900; font-stretch: 62%; line-height: 0.92; word-spacing: 0.08em; text-transform: uppercase">Delete {{ delName }}?</h2>
+<p id="ap-dd" style="margin: 0 0 24px">It leaves the shop right away, with its photos, prices and stock. Past orders keep their record. This can’t be undone. To take it down for a while, hide it instead.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<button type="button" onClick="{{ doDel }}" style="flex: 1 1 130px; height: 52px; border: 0; border-radius: 4px; background: #B3261E; color: #FFFFFF; font: 800 16px Archivo, Arial, sans-serif; cursor: pointer">Delete</button>
+<button class="ap-b" type="button" onClick="{{ doHide }}" style="flex: 1 1 130px; height: 52px; border: 1.5px solid #132034; border-radius: 4px; background: transparent; color: #132034; font: 700 16px Archivo, Arial, sans-serif; cursor: pointer">Hide Instead</button>
+<button class="ap-b" type="button" onClick="{{ keep }}" style="flex: 1 1 100px; height: 52px; border: 1.5px solid #132034; border-radius: 4px; background: transparent; color: #132034; font: 700 16px Archivo, Arial, sans-serif; cursor: pointer">Keep</button>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"confirm":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1160}}'>
+class Component extends DCLogic {
+state = { q: '', roast: 'All', vis: 'All', gone: [], hidden: [], ask: null, msg: '' };
+renderVals() {
+const S = this.state, set = (o) => this.setState(o);
+const rp = (n) => 'Rp ' + n.toLocaleString('id-ID');
+const P = (name, region, roast, lo, hi, stock, low, img, sizes) => ({ name, region, roast, price: rp(lo) + ' to ' + rp(hi), stock: stock + ' bags', low, img, sizes: sizes ?? '3 weights, 5 grinds' });
+const all = [
+P('Gayo Natural', 'Gayo, Aceh', 'Light', 118000, 430000, 53, '1 variant is low', '/images/pack-gayo-natural.webp'),
+P('Toraja Sapan', 'Toraja, South Sulawesi', 'Medium', 112000, 405000, 65, '1 variant is low', '/images/pack-toraja-sapan.webp'),
+P('Mandailing Grade 1', 'Mandailing, North Sumatra', 'Dark', 95000, 345000, 199, '', '/images/pack-mandailing-g1.webp', '3 weights, 3 grinds'),
+P('Flores Bajawa', 'Flores, East Nusa Tenggara', 'Medium', 102000, 372000, 91, '', '/images/pack-flores-bajawa.webp'),
+P('Kintamani Honey', 'Kintamani, Bali', 'Light', 109000, 398000, 55, '1 variant is low', '/images/pack-kintamani-honey.webp'),
+P('Toraja Kalosi', 'Toraja, South Sulawesi', 'Dark', 105000, 382000, 76, '', '/images/pack-toraja-kalosi.webp'),
+P('Gayo Washed', 'Gayo, Aceh', 'Medium', 98000, 356000, 111, '', '/images/pack-gayo-washed.webp'),
+P('Kintamani Natural', 'Kintamani, Bali', 'Medium', 115000, 418000, 58, '', '/images/pack-kintamani-natural.webp'),
+P('Flores Manggarai', 'Flores, East Nusa Tenggara', 'Dark', 99000, 360000, 48, '1 variant is low', '/images/pack-flores-manggarai.webp')
+];
+const on = (n) => !S.hidden.includes(n);
+const left = all.filter((p) => !S.gone.includes(p.name));
+const q = S.q.trim().toLowerCase();
+const rows = left.filter((p) => (!q || (p.name + ' ' + p.region).toLowerCase().includes(q)) && (S.roast === 'All' || p.roast === S.roast) && (S.vis === 'All' || on(p.name) === (S.vis === 'on')));
+const ask = S.ask ?? (this.props.confirm === true ? 'Flores Manggarai' : '');
+return {
+q: S.q, roast: S.roast, vis: S.vis, msg: S.msg,
+setQ: (e) => set({ q: e.target.value }), setRoast: (e) => set({ roast: e.target.value }), setVis: (e) => set({ vis: e.target.value }),
+rows: rows.map((p) => { const v = on(p.name); return { ...p, on: v, sw: { Light: '#FFF6DB', Medium: '#F9A21B', Dark: '#132034' }[p.roast], side: v ? 'flex-end' : 'flex-start', track: v ? '#132034' : '#FFFFFF', knob: v ? '#F9A21B' : '#132034', visAria: 'Show ' + p.name + ' in the shop', editAria: 'Edit ' + p.name, delAria: 'Delete ' + p.name, flip: () => set({ hidden: v ? [...S.hidden, p.name] : S.hidden.filter((x) => x !== p.name), msg: '' }), ask: () => set({ ask: p.name, msg: '' }) }; }),
+none: !rows.length,
+countLabel: left.length + ' products, ' + left.filter((p) => on(p.name)).length + ' visible in the shop',
+asking: !!ask, delName: ask, keep: () => set({ ask: '' }),
+doHide: () => set({ ask: '', hidden: [...new Set([...S.hidden, ask])], msg: ask + ' is hidden from the shop.' }),
+doDel: () => set({ ask: '', gone: [...S.gone, ask], msg: ask + ' was deleted.' })
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ULTRA COFFEE Admin — Store settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+<style>
+body{margin:0}
+.at-shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:1080px}
+.at-main{padding:36px 40px 64px;box-sizing:border-box;max-width:1360px}
+.at-sec{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px 56px;padding:32px 24px;border-radius:4px;background:#FFFFFF}
+.at-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
+.at-full{grid-column:1/-1}
+.at-l{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:600}
+.at-in{width:100%;height:48px;box-sizing:border-box;padding:0 12px;border:1.5px solid #8B8672;border-radius:4px;background:#FFFFFF;color:#132034;font:500 16px Archivo,Arial,sans-serif}
+textarea.at-in{height:84px;padding:12px;line-height:1.45;resize:vertical}
+.at-in[aria-invalid="true"]{border:2px solid #B3261E}
+.at-c{display:grid;grid-template-columns:48px 150px minmax(0,1fr);gap:8px 20px;align-items:center;min-height:64px}
+.at-save:hover{background:#132034!important;color:#FFF6DB!important}
+.at-root a:focus-visible,.at-root button:focus-visible,.at-root input:focus-visible,.at-root select:focus-visible,.at-root textarea:focus-visible{outline:3px solid #132034;outline-offset:2px}
+@container (max-width:1100px){.at-shell{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.at-main{padding:28px 24px 56px}.at-sec{grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px 32px}}
+@container (max-width:760px){.at-sec{grid-template-columns:minmax(0,1fr)}}
+</style>
+</helmet>
+<div class="at-root" style="container-type: inline-size; background: #F5F2E9; color: #132034; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-size: 16px; line-height: 1.45">
+<div class="at-shell">
+<dc-import name="AdminNav" active="settings" hint-size="100%,100%"></dc-import>
+<main class="at-main">
+<h1 style="margin: 0 0 28px; font-size: 56px; font-weight: 900; font-stretch: 62%; line-height: 0.9; word-spacing: 0.08em; text-transform: uppercase">Store settings</h1>
+<div style="display: flex; flex-direction: column; gap: 24px">
+<section class="at-sec">
+<div><h2 style="margin: 0 0 6px; font-size: 22px; font-weight: 800">Ships from</h2><p style="margin: 0; color: #4A5466">Couriers pick up here, and shipping costs are worked out from this address.</p></div>
+<div class="at-f">
+<label class="at-l">Sender name<input class="at-in" type="text" value="{{ v.sender }}" onInput="{{ on.sender }}" aria-invalid="{{ bad.sender }}"><sc-if value="{{ bad.sender }}" hint-placeholder-val="{{ false }}"><span style="color: #B3261E">Enter the name on the parcel</span></sc-if></label>
+<label class="at-l">Phone for the courier<input class="at-in" type="tel" value="{{ v.phone }}" onInput="{{ on.phone }}" aria-invalid="{{ bad.phone }}"><sc-if value="{{ bad.phone }}" hint-placeholder-val="{{ false }}"><span style="color: #B3261E">Enter a phone number, at least 10 digits</span></sc-if></label>
+<label class="at-l">Province<select class="at-in" value="{{ v.prov }}" onChange="{{ on.prov }}"><option value="DKI Jakarta">DKI Jakarta</option><option value="Jawa Barat">Jawa Barat</option><option value="Bali">Bali</option></select></label>
+<label class="at-l">City<select class="at-in" value="{{ v.city }}" onChange="{{ on.city }}"><sc-for list="{{ cities }}" as="c" hint-placeholder-count="2"><option value="{{ c }}">{{ c }}</option></sc-for></select></label>
+<label class="at-l">District<select class="at-in" value="{{ v.dist }}" onChange="{{ on.dist }}"><sc-for list="{{ dists }}" as="c" hint-placeholder-count="2"><option value="{{ c }}">{{ c }}</option></sc-for></select></label>
+<label class="at-l">Postal code<input class="at-in" type="text" inputmode="numeric" value="{{ v.zip }}" onInput="{{ on.zip }}" aria-invalid="{{ bad.zip }}"><sc-if value="{{ bad.zip }}" hint-placeholder-val="{{ false }}"><span style="color: #B3261E">Enter 5 digits</span></sc-if></label>
+<label class="at-l at-full">Full address<textarea class="at-in" value="{{ v.addr }}" onInput="{{ on.addr }}" aria-invalid="{{ bad.addr }}"></textarea><sc-if value="{{ bad.addr }}" hint-placeholder-val="{{ false }}"><span style="color: #B3261E">Enter the street and number</span></sc-if></label>
+<label class="at-l">Pickup note<input class="at-in" type="text" placeholder="Landmark, floor, opening hours" value="{{ v.note }}" onInput="{{ on.note }}"></label>
+<label class="at-l">Map coordinates<input class="at-in" type="text" placeholder="-6.2441, 106.7990" value="{{ v.pin }}" onInput="{{ on.pin }}" aria-invalid="{{ bad.pin }}"><sc-if value="{{ bad.pin }}" hint-placeholder-val="{{ false }}"><span style="color: #B3261E">Same-day couriers need this</span></sc-if></label>
+<label class="at-full" style="display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer"><input type="checkbox" checked="{{ v.show }}" onChange="{{ on.show }}" style="flex: none; width: 20px; height: 20px; margin: 0; accent-color: #132034">Show this address on the website</label>
+</div>
+</section>
+<section class="at-sec">
+<div><h2 style="margin: 0 0 6px; font-size: 22px; font-weight: 800">Contact</h2><p style="margin: 0; color: #4A5466">Shown in the website footer and in order messages. Leave a field empty to hide it.</p></div>
+<div class="at-f">
+<label class="at-l">WhatsApp number<input class="at-in" type="tel" value="{{ v.wa }}" onInput="{{ on.wa }}"></label>
+<label class="at-l">Email<input class="at-in" type="email" value="{{ v.email }}" onInput="{{ on.email }}" aria-invalid="{{ bad.email }}"><sc-if value="{{ bad.email }}" hint-placeholder-val="{{ false }}"><span style="color: #B3261E">Enter an email address with an @</span></sc-if></label>
+<label class="at-l">Instagram<input class="at-in" type="text" placeholder="@username" value="{{ v.ig }}" onInput="{{ on.ig }}"></label>
+<label class="at-l">TikTok<input class="at-in" type="text" placeholder="@username" value="{{ v.tt }}" onInput="{{ on.tt }}"></label>
+<label class="at-l at-full">Tokopedia link<input class="at-in" type="url" placeholder="Link to your Tokopedia store" value="{{ v.tp }}" onInput="{{ on.tp }}"></label>
+</div>
+</section>
+<section class="at-sec">
+<div>
+<h2 style="margin: 0 0 6px; font-size: 22px; font-weight: 800">Couriers</h2>
+<p style="margin: 0 0 20px; color: #4A5466">Customers can only choose the couriers and services you turn on.</p>
+<div style="padding: 16px; border-radius: 4px; background: #F5F2E9"><div style="font-weight: 800">Biteship: not connected yet</div><p style="margin: 4px 0 0; font-size: 15px; color: #4A5466">Once connected, live shipping costs and tracking come from Biteship for the couriers you turn on.</p></div>
+</div>
+<div>
+<div aria-live="polite" style="padding-bottom: 12px; border-bottom: 1.5px solid #132034; font-weight: 700">{{ activeLabel }}</div>
+<ul style="margin: 0; padding: 0; list-style: none">
+<sc-for list="{{ couriers }}" as="c" hint-placeholder-count="10">
+<li class="at-c" style="border-bottom: 1px solid #E4DFD2">
+<button type="button" role="switch" aria-checked="{{ c.on }}" aria-label="{{ c.id }}" onClick="{{ c.flip }}" style="display: flex; align-items: center; height: 44px; padding: 0; border: 0; background: none; cursor: pointer"><span style="display: flex; justify-content: {{ c.side }}; width: 48px; height: 26px; box-sizing: border-box; padding: 3px; border: 1.5px solid #132034; border-radius: 4px; background: {{ c.track }}"><span style="width: 17px; height: 17px; border-radius: 2px; background: {{ c.knob }}"></span></span></button>
+<span style="font-weight: 700">{{ c.id }}</span>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; min-height: 44px">
+<sc-if value="{{ c.off }}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; color: #4A5466">{{ c.all }}</span></sc-if>
+<sc-for list="{{ c.svcs }}" as="s" hint-placeholder-count="2">
+<label style="display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; font-weight: 600; cursor: pointer"><input type="checkbox" checked="{{ s.on }}" onChange="{{ s.flip }}" style="flex: none; width: 20px; height: 20px; margin: 0; accent-color: #132034">{{ s.id }}</label>
+</sc-for>
+</div>
+</li>
+</sc-for>
+</ul>
+<sc-if value="{{ noCour }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 14px 0 0; font-weight: 600; color: #B3261E">Turn on at least one courier. Customers can’t check out without one.</p></sc-if>
+</div>
+</section>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 24px">
+<button class="at-save" type="button" onClick="{{ save }}" style="height: 52px; padding: 0 28px; border: 0; border-radius: 4px; background: #F9A21B; color: #132034; font: 800 16px Archivo, Arial, sans-serif; cursor: pointer">Save Settings</button>
+<span role="status" style="font-weight: 600">{{ msg }}</span>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+state = {
+tried: false, msg: '',
+v: { sender: 'ULTRA COFFEE', phone: '0812 0000 0000', prov: 'DKI Jakarta', city: 'Jakarta Selatan', dist: 'Tebet', zip: '12810', addr: 'Jl. Contoh Raya No. 7', note: '', pin: '', show: true, wa: '0812 0000 0000', email: 'hello@example.com', ig: '', tt: '', tp: '' },
+c: [
+{ id: 'JNE', on: true, s: [['REG', true], ['YES', true]] },
+{ id: 'J&T', on: true, s: [['EZ', true]] },
+{ id: 'SiCepat', on: true, s: [['REG', true], ['BEST', true]] },
+{ id: 'AnterAja', on: true, s: [['Regular', true], ['Next Day', true]] },
+{ id: 'TIKI', on: false, s: [['REG', true], ['ONS', true]] },
+{ id: 'Ninja Xpress', on: false, s: [['Standard', true]] },
+{ id: 'Pos Indonesia', on: false, s: [['Reguler', true]] },
+{ id: 'GoSend', on: false, now: true, s: [['Instant', true], ['Same Day', true]] },
+{ id: 'GrabExpress', on: false, now: true, s: [['Instant', true], ['Same Day', true]] }
+]
+};
+renderVals() {
+const S = this.state, v = S.v;
+const geo = {
+'DKI Jakarta': { 'Jakarta Selatan': ['Kebayoran Baru', 'Tebet', 'Cilandak'], 'Jakarta Pusat': ['Menteng', 'Tanah Abang'] },
+'Jawa Barat': { 'Kota Bandung': ['Coblong', 'Lengkong'], 'Kota Bekasi': ['Bekasi Selatan', 'Jatiasih'] },
+'Bali': { 'Kota Denpasar': ['Denpasar Selatan', 'Denpasar Utara'], 'Badung': ['Kuta Utara', 'Mengwi'] }
+};
+const put = (o) => this.setState({ v: { ...v, ...o }, msg: '' });
+const txt = (k) => (e) => put({ [k]: e.target.value });
+const live = S.c.filter((c) => c.on), same = live.some((c) => c.now);
+const err = { sender: !v.sender.trim(), phone: v.phone.replace(/\D/g, '').length < 10, zip: !/^\d{5}$/.test(v.zip.trim()), addr: v.addr.trim().length < 5, email: !!v.email.trim() && !/.+@.+/.test(v.email), pin: same && !/^\s*-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?\s*$/.test(v.pin) };
+const bad = Object.fromEntries(Object.entries(err).map(([k, x]) => [k, S.tried && x]));
+const setC = (id, fn) => this.setState({ c: S.c.map((c) => c.id === id ? fn(c) : c), msg: '' });
+const on = Object.fromEntries(['sender', 'phone', 'dist', 'zip', 'addr', 'note', 'pin', 'wa', 'email', 'ig', 'tt', 'tp'].map((k) => [k, txt(k)]));
+on.prov = (e) => { const p = e.target.value, c = Object.keys(geo[p])[0]; put({ prov: p, city: c, dist: geo[p][c][0] }); };
+on.city = (e) => put({ city: e.target.value, dist: geo[v.prov][e.target.value][0] });
+on.show = () => put({ show: !v.show });
+return {
+v, on, bad, msg: S.msg, cities: Object.keys(geo[v.prov]), dists: geo[v.prov][v.city],
+activeLabel: live.length + ' of ' + S.c.length + ' couriers are on', noCour: !live.length,
+couriers: S.c.map((c) => ({
+id: c.id, on: c.on, off: !c.on, all: c.s.map((s) => s[0]).join(', '),
+side: c.on ? 'flex-end' : 'flex-start', track: c.on ? '#132034' : '#FFFFFF', knob: c.on ? '#F9A21B' : '#132034',
+flip: () => setC(c.id, (x) => ({ ...x, on: !x.on, s: x.s.some((s) => s[1]) ? x.s : x.s.map((s) => [s[0], true]) })),
+svcs: c.on ? c.s.map((s, i) => ({ id: s[0], on: s[1], flip: () => setC(c.id, (x) => { const n = x.s.map((y, j) => j === i ? [y[0], !y[1]] : y); return { ...x, s: n, on: n.some((y) => y[1]) }; }) })) : []
+})),
+save: () => this.setState({ tried: true, msg: !live.length ? 'Not saved yet. Turn on at least one courier.' : Object.values(err).some(Boolean) ? 'Not saved yet. Check the fields marked in red.' : 'Settings saved.' })
+};
+}
+}
+</script>
+</body>
+</html>

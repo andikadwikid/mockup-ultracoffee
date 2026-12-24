@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ULTRA COFFEE — Waiting for payment</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+<style>
+body{margin:0}
+.py-w{max-width:1440px;margin:0 auto;padding-inline:40px;box-sizing:border-box}
+.py-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px 72px;align-items:end;padding-block:64px}
+.py-h1{font-size:104px}
+.py-clock{font-size:200px}
+.py-facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:16px 56px}
+.py-main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:80px;align-items:start;padding-block:64px 120px}
+.py-pay{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px;align-items:center}
+.py-banks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.py-copy:hover{background:#132034!important;color:#FFF6DB!important}
+.py-root button:focus-visible,.py-root a:focus-visible{outline:3px solid #132034;outline-offset:2px}
+@container (max-width:1050px){.py-top,.py-main{grid-template-columns:minmax(0,1fr)}.py-main{gap:56px}.py-clock{font-size:160px}}
+@container (max-width:700px){.py-w{padding-inline:20px}.py-top{padding-block:40px;gap:28px}.py-h1{font-size:64px}.py-clock{font-size:44cqi}.py-facts{grid-template-columns:minmax(0,1fr);gap:12px}.py-main{padding-block:40px 72px}.py-pay{grid-template-columns:minmax(0,1fr);gap:24px}.py-banks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</helmet>
+<div class="py-root" style="container-type: inline-size; background: #FFF6DB; color: #132034; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.5">
+<dc-import name="SiteHeader" active="none" count="{{ zero }}" sfx="{{ sfx }}" hint-size="100%,73px"></dc-import>
+<main>
+<section style="background: #132034; color: #FFF6DB">
+<div class="py-w py-top">
+<div style="display: flex; flex-direction: column; gap: 32px">
+<h1 class="py-h1" style="margin: 0; font-weight: 900; font-stretch: 62%; line-height: 0.86; word-spacing: 0.06em; text-transform: uppercase">Waiting for<br>your payment</h1>
+<dl class="py-facts" style="margin: 0">
+<div><dt style="font-size: 15px; color: #C9CDD2">Order number</dt><dd style="margin: 0; font-size: 20px; font-weight: 800">UC-261224-0187</dd></div>
+<div><dt style="font-size: 15px; color: #C9CDD2">Total payment</dt><dd style="margin: 0; font-size: 20px; font-weight: 800">Rp 443.000</dd></div>
+<div><dt style="font-size: 15px; color: #C9CDD2">Pay before</dt><dd style="margin: 0; font-size: 20px; font-weight: 800">24 December 2026, 16:42 WIB</dd></div>
+</dl>
+</div>
+<div>
+<div style="font-size: 15px; color: #C9CDD2">Time left</div>
+<div role="timer" aria-label="{{ clockLabel }}" class="py-clock" style="margin-left: -0.03em; font-weight: 900; font-stretch: 62%; font-variant-numeric: tabular-nums; line-height: 0.84; color: #F9A21B">{{ clock }}</div>
+</div>
+</div>
+</section>
+<div class="py-w py-main">
+<section aria-label="Payment method">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 36px; border: 1.5px solid #132034; border-radius: 4px; overflow: hidden">
+<button type="button" aria-pressed="{{ isQ }}" onClick="{{ pickQ }}" style="height: 60px; padding: 0 8px; border: 0; background: {{ q.bg }}; color: {{ q.ink }}; font: 800 17px Archivo, Arial, sans-serif; cursor: pointer">QRIS</button>
+<button type="button" aria-pressed="{{ isV }}" onClick="{{ pickV }}" style="height: 60px; padding: 0 8px; border: 0; background: {{ va.bg }}; color: {{ va.ink }}; font: 800 17px Archivo, Arial, sans-serif; cursor: pointer">Virtual Account</button>
+</div>
+<sc-if value="{{ isQ }}" hint-placeholder-val="{{ true }}">
+<div class="py-pay">
+<div style="padding: 24px; border-radius: 4px; background: #FFFFFF">
+<svg viewBox="0 0 33 33" role="img" aria-label="Sample QR code" shape-rendering="crispEdges" style="display: block; width: 100%; height: auto"><path fill="#132034" d="M0 0h7v1H0zM11 0h3v1H11zM16 0h6v1H16zM23 0h1v1H23zM26 0h7v1H26zM0 1h1v1H0zM6 1h1v1H6zM13 1h3v1H13zM17 1h1v1H17zM20 1h3v1H20zM24 1h1v1H24zM26 1h1v1H26zM32 1h1v1H32zM0 2h1v1H0zM2 2h3v1H2zM6 2h1v1H6zM8 2h1v1H8zM10 2h2v1H10zM13 2h1v1H13zM16 2h4v1H16zM21 2h1v1H21zM24 2h1v1H24zM26 2h1v1H26zM28 2h3v1H28zM32 2h1v1H32zM0 3h1v1H0zM2 3h3v1H2zM6 3h1v1H6zM8 3h1v1H8zM14 3h1v1H14zM16 3h1v1H16zM20 3h1v1H20zM22 3h1v1H22zM24 3h1v1H24zM26 3h1v1H26zM28 3h3v1H28zM32 3h1v1H32zM0 4h1v1H0zM2 4h3v1H2zM6 4h1v1H6zM8 4h1v1H8zM10 4h2v1H10zM13 4h1v1H13zM15 4h1v1H15zM18 4h1v1H18zM21 4h1v1H21zM23 4h1v1H23zM26 4h1v1H26zM28 4h3v1H28zM32 4h1v1H32zM0 5h1v1H0zM6 5h1v1H6zM8 5h2v1H8zM11 5h6v1H11zM18 5h1v1H18zM20 5h3v1H20zM26 5h1v1H26zM32 5h1v1H32zM0 6h7v1H0zM8 6h1v1H8zM10 6h1v1H10zM12 6h1v1H12zM14 6h1v1H14zM16 6h1v1H16zM18 6h1v1H18zM20 6h1v1H20zM22 6h1v1H22zM24 6h1v1H24zM26 6h7v1H26zM8 7h1v1H8zM12 7h1v1H12zM14 7h2v1H14zM21 7h1v1H21zM23 7h1v1H23zM0 8h1v1H0zM2 8h5v1H2zM11 8h5v1H11zM17 8h1v1H17zM20 8h1v1H20zM22 8h3v1H22zM26 8h5v1H26zM1 9h2v1H1zM5 9h1v1H5zM8 9h4v1H8zM14 9h3v1H14zM18 9h4v1H18zM23 9h2v1H23zM29 9h1v1H29zM32 9h1v1H32zM0 10h2v1H0zM4 10h1v1H4zM6 10h1v1H6zM9 10h1v1H9zM11 10h1v1H11zM15 10h1v1H15zM18 10h1v1H18zM21 10h2v1H21zM25 10h1v1H25zM28 10h1v1H28zM30 10h1v1H30zM0 11h1v1H0zM2 11h1v1H2zM7 11h1v1H7zM14 11h2v1H14zM21 11h2v1H21zM25 11h1v1H25zM27 11h1v1H27zM29 11h3v1H29zM2 12h1v1H2zM5 12h3v1H5zM9 12h2v1H9zM12 12h1v1H12zM15 12h1v1H15zM18 12h1v1H18zM24 12h2v1H24zM27 12h4v1H27zM0 13h3v1H0zM5 13h1v1H5zM7 13h2v1H7zM12 13h1v1H12zM14 13h4v1H14zM20 13h2v1H20zM23 13h1v1H23zM26 13h1v1H26zM30 13h1v1H30zM4 14h1v1H4zM6 14h1v1H6zM11 14h1v1H11zM19 14h1v1H19zM21 14h2v1H21zM25 14h2v1H25zM30 14h2v1H30zM0 15h1v1H0zM4 15h2v1H4zM7 15h2v1H7zM14 15h1v1H14zM16 15h1v1H16zM19 15h8v1H19zM28 15h4v1H28zM0 16h1v1H0zM2 16h1v1H2zM4 16h1v1H4zM6 16h3v1H6zM10 16h2v1H10zM13 16h1v1H13zM17 16h1v1H17zM19 16h1v1H19zM22 16h1v1H22zM24 16h2v1H24zM27 16h1v1H27zM29 16h1v1H29zM31 16h1v1H31zM0 17h1v1H0zM2 17h3v1H2zM7 17h3v1H7zM13 17h1v1H13zM17 17h1v1H17zM19 17h1v1H19zM22 17h1v1H22zM29 17h2v1H29zM32 17h1v1H32zM1 18h3v1H1zM5 18h2v1H5zM9 18h2v1H9zM12 18h4v1H12zM17 18h1v1H17zM22 18h1v1H22zM25 18h3v1H25zM30 18h2v1H30zM0 19h1v1H0zM3 19h1v1H3zM8 19h2v1H8zM11 19h1v1H11zM13 19h2v1H13zM16 19h6v1H16zM26 19h2v1H26zM29 19h2v1H29zM0 20h3v1H0zM4 20h3v1H4zM8 20h1v1H8zM10 20h4v1H10zM16 20h1v1H16zM19 20h3v1H19zM24 20h2v1H24zM27 20h4v1H27zM0 21h2v1H0zM3 21h2v1H3zM9 21h2v1H9zM12 21h4v1H12zM18 21h1v1H18zM21 21h1v1H21zM23 21h1v1H23zM25 21h2v1H25zM30 21h2v1H30zM0 22h1v1H0zM6 22h3v1H6zM11 22h1v1H11zM13 22h1v1H13zM15 22h2v1H15zM18 22h1v1H18zM20 22h1v1H20zM24 22h2v1H24zM30 22h2v1H30zM0 23h1v1H0zM4 23h1v1H4zM7 23h2v1H7zM10 23h2v1H10zM15 23h1v1H15zM18 23h1v1H18zM21 23h2v1H21zM24 23h1v1H24zM26 23h7v1H26zM0 24h1v1H0zM3 24h1v1H3zM5 24h2v1H5zM11 24h5v1H11zM17 24h1v1H17zM22 24h1v1H22zM24 24h5v1H24zM31 24h2v1H31zM8 25h2v1H8zM18 25h4v1H18zM24 25h1v1H24zM28 25h1v1H28zM30 25h1v1H30zM32 25h1v1H32zM0 26h7v1H0zM9 26h5v1H9zM15 26h2v1H15zM18 26h1v1H18zM20 26h2v1H20zM24 26h1v1H24zM26 26h1v1H26zM28 26h1v1H28zM0 27h1v1H0zM6 27h1v1H6zM8 27h3v1H8zM12 27h1v1H12zM15 27h2v1H15zM19 27h3v1H19zM23 27h2v1H23zM28 27h3v1H28zM0 28h1v1H0zM2 28h3v1H2zM6 28h1v1H6zM8 28h1v1H8zM12 28h1v1H12zM15 28h1v1H15zM18 28h1v1H18zM21 28h1v1H21zM24 28h5v1H24zM30 28h2v1H30zM0 29h1v1H0zM2 29h3v1H2zM6 29h1v1H6zM8 29h4v1H8zM14 29h4v1H14zM20 29h1v1H20zM25 29h1v1H25zM27 29h2v1H27zM30 29h1v1H30zM32 29h1v1H32zM0 30h1v1H0zM2 30h3v1H2zM6 30h1v1H6zM8 30h1v1H8zM10 30h1v1H10zM13 30h1v1H13zM19 30h1v1H19zM21 30h1v1H21zM23 30h2v1H23zM27 30h1v1H27zM29 30h2v1H29zM0 31h1v1H0zM6 31h1v1H6zM11 31h3v1H11zM16 31h1v1H16zM18 31h5v1H18zM25 31h1v1H25zM29 31h2v1H29zM0 32h7v1H0zM8 32h2v1H8zM11 32h1v1H11zM13 32h2v1H13zM17 32h1v1H17zM19 32h1v1H19zM22 32h1v1H22zM24 32h1v1H24zM27 32h1v1H27zM29 32h1v1H29zM31 32h1v1H31z"></path></svg>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 48px; font-weight: 900; font-stretch: 62%; line-height: 0.9; word-spacing: 0.08em; text-transform: uppercase">Scan to pay Rp 443.000</h2>
+<p style="margin: 0">Works with any bank app or e-wallet that supports QRIS. The amount fills in by itself.</p>
+<p style="margin: 0; font-size: 15px; color: #4A5466">Sample code for this design, not a live payment.</p>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ isV }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 28px">
+<div class="py-banks" role="group" aria-label="Bank">
+<sc-for list="{{ banks }}" as="b" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{ b.on }}" onClick="{{ b.pick }}" style="height: 56px; border: 1.5px solid #132034; border-radius: 4px; background: {{ b.bg }}; color: {{ b.ink }}; font: 700 16px Archivo, Arial, sans-serif; cursor: pointer">{{ b.id }}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 28px; border-radius: 4px; background: #FFFFFF">
+<div><div style="font-size: 15px; color: #4A5466">{{ bank }} virtual account number</div><div style="font-size: min(34px, 7.2cqi); white-space: nowrap; font-weight: 800; font-stretch: 88%; font-variant-numeric: tabular-nums; line-height: 1.2">{{ vaNum }}</div></div>
+<button class="py-copy" type="button" aria-live="polite" onClick="{{ copy }}" style="min-width: 132px; height: 52px; padding: 0 20px; border: 1.5px solid #132034; border-radius: 4px; background: {{ cp.bg }}; color: {{ cp.ink }}; font: 700 16px Archivo, Arial, sans-serif; cursor: pointer">{{ copyLabel }}</button>
+</div>
+<p style="margin: 0; font-size: 15px; color: #4A5466">Sample number for this design. Transfer exactly Rp 443.000 so we can match the payment.</p>
+</div>
+</sc-if>
+</section>
+<section>
+<h2 style="margin: 0 0 12px; font-size: 48px; font-weight: 900; font-stretch: 62%; line-height: 0.9; word-spacing: 0.08em; text-transform: uppercase">How to pay</h2>
+<ol style="margin: 0 0 32px; padding: 0; list-style: none; border-top: 1.5px solid #132034">
+<sc-for list="{{ steps }}" as="x" hint-placeholder-count="4">
+<li style="display: flex; gap: 20px; padding: 16px 0; border-bottom: 1px solid #DCD2B0"><span style="flex: none; width: 24px; font-size: 26px; font-weight: 900; font-stretch: 62%; line-height: 1">{{ x.n }}</span><span>{{ x.t }}</span></li>
+</sc-for>
+</ol>
+<a href="{{ trackHref }}" style="display: flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 24px; border-radius: 4px; background: #F9A21B; color: #132034; font-weight: 800; text-decoration: none">I’ve paid, show my order</a>
+<p style="margin: 16px 0 0; font-size: 15px; color: #4A5466">Unpaid orders are cancelled when the time runs out. You can order again any time.</p>
+</section>
+</div>
+</main>
+<dc-import name="SiteFooter" sfx="{{ sfx }}" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"method":{"editor":"enum","options":["qris","va"],"default":"qris"},"sfx":{"editor":null},"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+state = { m: null, bank: 'BCA', left: 3582, copied: false };
+componentDidMount() { this.iv = setInterval(() => this.setState((x) => ({ left: Math.max(0, x.left - 1) })), 1000); }
+componentWillUnmount() { clearInterval(this.iv); clearTimeout(this.t); }
+renderVals() {
+const S = this.state, s = this.props.sfx ?? '';
+const m = S.m ?? this.props.method ?? 'qris';
+const look = (on) => ({ bg: on ? '#132034' : 'transparent', ink: on ? '#FFF6DB' : '#132034' });
+const two = (n) => String(n).padStart(2, '0');
+const nums = { BCA: '8808 0000 2612 0187', Mandiri: '8950 0000 2612 0187', BNI: '9880 0000 2612 0187', BRI: '1277 0000 2612 0187' };
+const num = nums[S.bank];
+const steps = m === 'qris'
+? ['Open your bank app or e-wallet and choose Scan or QRIS.', 'Scan the code, or save it as an image and upload it.', 'Check that the amount is Rp 443.000, then confirm.', 'Come back here. We confirm the payment within a minute or so.']
+: ['Open ' + S.bank + ' mobile banking or go to an ATM.', 'Choose Transfer, then Virtual Account.', 'Enter the number shown here and check that the amount is Rp 443.000.', 'Confirm. We mark the order as paid within a minute or so.'];
+return {
+sfx: s, zero: 0, trackHref: 'Tracking' + s + '.dc.html',
+clock: two(Math.floor(S.left / 60)) + ':' + two(S.left % 60),
+clockLabel: Math.ceil(S.left / 60) + ' minutes left to pay',
+isQ: m === 'qris', isV: m === 'va', q: look(m === 'qris'), va: look(m === 'va'),
+pickQ: () => this.setState({ m: 'qris' }), pickV: () => this.setState({ m: 'va' }),
+bank: S.bank, vaNum: num, cp: look(S.copied), copyLabel: S.copied ? 'Copied' : 'Copy number',
+banks: Object.keys(nums).map((id) => ({ id, on: id === S.bank, ...look(id === S.bank), pick: () => this.setState({ bank: id, copied: false }) })),
+copy: () => {
+try { const r = navigator.clipboard.writeText(num.replace(/ /g, '')); if (r && r.catch) r.catch(() => {}); } catch (e) {}
+this.setState({ copied: true }); clearTimeout(this.t); this.t = setTimeout(() => this.setState({ copied: false }), 2000);
+},
+steps: steps.map((t, i) => ({ t, n: i + 1 }))
+};
+}
+}
+</script>
+</body>
+</html>

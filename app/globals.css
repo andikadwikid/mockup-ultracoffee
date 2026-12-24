@@ -1,26 +1,134 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-orange: #f9a21b;
+  --color-navy: #132034;
+  --color-navy-soft: #24334b;
+  --color-navy-line: #344155;
+  --color-cream: #fff6db;
+  --color-neutral: #f5f2e9;
+  --color-disabled: #e9e6dd;
+  --color-muted: #4a5466;
+  --color-muted-dark: #c9cdd2;
+  --color-line: #e4dfd2;
+  --color-line-cream: #dcd2b0;
+  --color-field: #8b8672;
+  --color-danger: #b3261e;
+
+  --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+
+  /* md: two columns, lg: full shop layout, xl: admin sidebar */
+  --breakpoint-md: 44rem;
+  --breakpoint-lg: 63rem;
+  --breakpoint-xl: 69rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background: var(--color-cream);
+    color: var(--color-navy);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+
+  button,
+  select,
+  summary,
+  [role="switch"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--color-navy);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-navy);
+    outline-offset: 2px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-cream);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* The brand's big condensed capitals. Set the size where it is used. */
+  .headline {
+    font-weight: 900;
+    font-stretch: 62%;
+    line-height: 0.88;
+    word-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .wordmark {
+    font-weight: 900;
+    font-stretch: 75%;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .shell {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (width >= 44rem) {
+    .shell {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: left;
+  }
+
+  .data-table :is(th, td) {
+    padding: 0.875rem 0.5rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  @media (width >= 69rem) {
+    .data-table :is(th, td) {
+      padding-inline: 0.75rem;
+    }
+  }
+
+  .data-table thead th {
+    border-bottom: 1.5px solid var(--color-navy);
+    font-weight: 700;
+  }
+
+  .data-table tbody tr:last-child > * {
+    border-bottom: 0;
+  }
 }

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ULTRA COFFEE — Gayo Natural</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+<style>
+body{margin:0}
+.pd-w{max-width:1440px;margin:0 auto;padding-inline:40px;box-sizing:border-box}
+.pd-top{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:72px;align-items:start}
+.pd-h1{font-size:120px}.pd-h2{font-size:72px}
+.pd-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:72px;align-items:start}
+.pd-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.pd-buy{display:flex;gap:12px}
+.pd-t{font-size:16px;border-collapse:separate;border-spacing:0;overflow:clip}
+.pd-t th,.pd-t td{padding:16px 12px 16px 0;text-align:left;border-bottom:1px solid #344155}
+.pd-t tbody tr:last-child th,.pd-t tbody tr:last-child td{border-bottom:0}
+.pd-m{font-size:19px}
+.pd-add:hover{background:#132034!important;color:#FFF6DB!important}
+.pd-root button:focus-visible,.pd-root a:focus-visible{outline:3px solid #132034;outline-offset:2px}
+@container (max-width:1000px){.pd-top{gap:40px}.pd-h1{font-size:84px}.pd-two{grid-template-columns:minmax(0,1fr);gap:40px}.pd-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px}}
+@container (max-width:700px){.pd-w{padding-inline:20px}.pd-top{grid-template-columns:minmax(0,1fr);gap:28px}.pd-h1{font-size:76px}.pd-h2{font-size:52px}.pd-cards{gap:36px 12px}.pd-sec{padding-block:64px!important}.pd-pr{display:none}.pd-t{font-size:15px}.pd-m{font-size:16px}.pd-t th,.pd-t td{padding-right:6px}}
+</style>
+</helmet>
+<div class="pd-root" style="container-type: inline-size; background: #FFF6DB; color: #132034; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.55">
+<dc-import name="SiteHeader" active="shop" count="{{ count }}" sfx="{{ sfx }}" hint-size="100%,73px"></dc-import>
+<main>
+<section class="pd-w" style="padding-top: 16px; padding-bottom: 104px">
+<nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 15px"><a href="{{ l.shop }}" style="display: flex; align-items: center; min-height: 44px; color: #132034; font-weight: 600">Shop</a><span aria-hidden="true">/</span><span>Gayo Natural</span></nav>
+<div class="pd-top">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="aspect-ratio: 1 / 1; background: #FFFFFF; border-radius: 4px; overflow: hidden"><img src="{{ main.src }}" alt="{{ main.alt }}" style="display: block; width: 100%; height: 100%; object-fit: {{ main.fit }}; mask-image: {{ main.mask }}"></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{ shots }}" as="g" hint-placeholder-count="4">
+<button type="button" aria-label="{{ g.aria }}" aria-pressed="{{ g.on }}" onClick="{{ g.pick }}" style="aspect-ratio: 1 / 1; padding: 0; border: 3px solid {{ g.ring }}; border-radius: 4px; background: #FFFFFF; overflow: hidden; cursor: pointer"><img src="{{ g.src }}" alt="" style="display: block; width: 100%; height: 100%; object-fit: {{ g.fit }}"></button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h1 class="pd-h1" style="margin: 0 0 0 -0.03em; font-weight: 900; font-stretch: 62%; line-height: 0.84; letter-spacing: -0.01em; word-spacing: 0.06em; text-transform: uppercase">Gayo Natural</h1>
+<div aria-live="polite" style="font-size: 30px; font-weight: 800; line-height: 1.1">{{ unit }}</div>
+</div>
+<p style="margin: 0; font-size: 24px; font-weight: 700; line-height: 1.25">Strawberry, cacao nib, brown sugar</p>
+<dl style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; margin: 0; border-top: 1.5px solid #132034">
+<div style="padding: 12px 0; border-bottom: 1px solid #DCD2B0"><dt style="font-size: 15px; color: #4A5466">Origin</dt><dd style="margin: 0; font-weight: 700">Gayo, Aceh</dd></div>
+<div style="padding: 12px 0; border-bottom: 1px solid #DCD2B0"><dt style="font-size: 15px; color: #4A5466">Roast level</dt><dd style="display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 700"><span aria-hidden="true" style="width: 12px; height: 12px; box-sizing: border-box; border: 1.5px solid #132034; background: #FFF6DB"></span>Light</dd></div>
+<div style="padding: 12px 0; border-bottom: 1px solid #DCD2B0"><dt style="font-size: 15px; color: #4A5466">Processing method</dt><dd style="margin: 0; font-weight: 700">Natural</dd></div>
+<div style="padding: 12px 0; border-bottom: 1px solid #DCD2B0"><dt style="font-size: 15px; color: #4A5466">Altitude</dt><dd style="margin: 0; font-weight: 700">1.200–1.750 masl</dd></div>
+</dl>
+<div role="group" aria-labelledby="pd-wt" style="display: flex; flex-direction: column; gap: 10px">
+<div id="pd-wt" style="font-weight: 800">Weight</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ weights }}" as="w" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{ w.on }}" onClick="{{ w.pick }}" style="height: 52px; border: 1.5px solid #132034; border-radius: 4px; background: {{ w.bg }}; color: {{ w.ink }}; font: 700 16px Archivo, Arial, sans-serif; cursor: pointer">{{ w.label }}</button>
+</sc-for>
+</div>
+</div>
+<div role="group" aria-labelledby="pd-gr" style="display: flex; flex-direction: column; gap: 10px">
+<div id="pd-gr" style="font-weight: 800">Grind</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ grinds }}" as="w" hint-placeholder-count="5">
+<button type="button" aria-pressed="{{ w.on }}" onClick="{{ w.pick }}" style="height: 48px; padding: 0 16px; border: 1.5px solid #132034; border-radius: 4px; background: {{ w.bg }}; color: {{ w.ink }}; font: 600 15px Archivo, Arial, sans-serif; cursor: pointer">{{ w.label }}</button>
+</sc-for>
+</div>
+</div>
+<div class="pd-buy">
+<div role="group" aria-label="Quantity" style="flex: none; display: flex; align-items: center; height: 60px; box-sizing: border-box; border: 1.5px solid #132034; border-radius: 4px">
+<button type="button" aria-label="Decrease quantity" onClick="{{ dec }}" style="width: 46px; height: 100%; border: 0; background: none; color: #132034; font: 700 22px Archivo, Arial, sans-serif; cursor: pointer">−</button>
+<span aria-live="polite" style="min-width: 26px; text-align: center; font-weight: 800">{{ qty }}</span>
+<button type="button" aria-label="Increase quantity" onClick="{{ inc }}" style="width: 46px; height: 100%; border: 0; background: none; color: #132034; font: 700 22px Archivo, Arial, sans-serif; cursor: pointer">+</button>
+</div>
+<button class="pd-add" type="button" onClick="{{ add }}" style="flex: 1; height: 60px; padding: 0 16px; border: 0; border-radius: 4px; background: #F9A21B; color: #132034; font: 800 17px Archivo, Arial, sans-serif; cursor: pointer">Add to Cart<span class="pd-pr">, {{ addSum }}</span></button>
+</div>
+<sc-if value="{{ added }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: -8px 0 0">Added to your cart. <a href="{{ l.cart }}" style="color: #132034; font-weight: 700">View cart</a></p></sc-if>
+</div>
+</div>
+</section>
+<section style="background: #132034; color: #FFF6DB">
+<div class="pd-w pd-two pd-sec" style="padding-top: 104px; padding-bottom: 104px">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<h2 class="pd-h2" style="margin: 0; font-weight: 900; font-stretch: 62%; line-height: 0.88; word-spacing: 0.06em; text-transform: uppercase">Dried whole, tastes like fruit</h2>
+<p style="margin: 0; max-width: 48ch; color: #DDDCD3; text-wrap: pretty">The cherries dry in the sun with the fruit still on, so the bean takes on its sweetness. Expect ripe strawberry up front, cacao nib in the middle, and brown sugar as the cup cools.</p>
+<p style="margin: 0; max-width: 48ch; color: #DDDCD3; text-wrap: pretty">We keep the roast light so the fruit stays clear. If you usually add milk, try Mandailing or Toraja Kalosi instead.</p>
+</div>
+<div>
+<h2 style="margin: 0 0 8px; font-size: 40px; font-weight: 900; font-stretch: 62%; line-height: 1; word-spacing: 0.08em; text-transform: uppercase">How to brew it</h2>
+<div style="overflow-x: auto">
+<table class="pd-t" style="width: 100%; min-width: 320px">
+<thead><tr><th scope="col" style="width: 32%; font-weight: 600; color: #F9A21B">Method</th><th scope="col" style="width: 17%; font-weight: 600; color: #F9A21B">Coffee</th><th scope="col" style="width: 17%; font-weight: 600; color: #F9A21B">Water</th><th scope="col" style="width: 17%; font-weight: 600; color: #F9A21B">Heat</th><th scope="col" style="width: 17%; font-weight: 600; color: #F9A21B">Time</th></tr></thead>
+<tbody>
+<tr><th class="pd-m" scope="row" style="font-weight: 800">V60</th><td>15 g</td><td>240 ml</td><td>92 °C</td><td>2:45</td></tr>
+<tr><th class="pd-m" scope="row" style="font-weight: 800">French press</th><td>30 g</td><td>450 ml</td><td>93 °C</td><td>4:00</td></tr>
+<tr><th class="pd-m" scope="row" style="font-weight: 800">Aeropress</th><td>16 g</td><td>220 ml</td><td>88 °C</td><td>1:45</td></tr>
+<tr><th class="pd-m" scope="row" style="font-weight: 800">Tubruk</th><td>12 g</td><td>180 ml</td><td>94 °C</td><td>4:00</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section class="pd-w pd-sec" style="padding-top: 104px; padding-bottom: 120px">
+<h2 class="pd-h2" style="margin: 0 0 40px; font-weight: 900; font-stretch: 62%; line-height: 0.88; word-spacing: 0.06em; text-transform: uppercase">If you like this</h2>
+<div class="pd-cards">
+<sc-for list="{{ related }}" as="p" hint-placeholder-count="4">
+<dc-import name="ProductCard" p="{{ p }}" href="{{ l.product }}" on-add="{{ addOne }}" hint-size="100%,590px"></dc-import>
+</sc-for>
+</div>
+</section>
+</main>
+<dc-import name="SiteFooter" sfx="{{ sfx }}" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"sfx":{"editor":null},"$preview":{"width":1440,"height":2900}}'>
+class Component extends DCLogic {
+state = { shot: 0, w: 0, g: 0, qty: 1, extra: 0, added: false };
+renderVals() {
+const S = this.state, set = (o) => this.setState(o);
+const s = this.props.sfx ?? '', f = (n) => n + s + '.dc.html';
+const rp = (n) => 'Rp ' + n.toLocaleString('id-ID');
+const W = [['250 g', 118000], ['500 g', 225000], ['1 kg', 430000]];
+const G = ['Whole bean', 'V60', 'French press', 'Espresso', 'Tubruk'];
+const shots = [
+['/images/pack-gayo-natural.webp', 'Front of the Gayo Natural bag, cream with an orange circle', 'contain'],
+['/images/angle.webp', 'Gayo Natural bag at an angle beside an orange cup of coffee', 'cover'],
+['/images/beans.webp', 'Close-up of light-roasted coffee beans', 'cover'],
+['/images/story.webp', 'Cup of black coffee seen from above on an orange surface', 'cover']
+];
+const sel = (on) => ({ on, bg: on ? '#132034' : 'transparent', ink: on ? '#FFF6DB' : '#132034' });
+const P = (name, origin, roast, price, img) => ({ name, origin, roast, price, img });
+const m = shots[S.shot];
+return {
+sfx: s, l: { shop: f('Shop'), cart: f('Cart'), product: f('Product') },
+main: { src: m[0], alt: m[1], fit: m[2], mask: m[2] === 'contain' ? 'linear-gradient(90deg, transparent 10%, #000 21%, #000 79%, transparent 90%)' : 'none' },
+shots: shots.map((x, i) => ({ src: x[0], fit: x[2], on: i === S.shot, ring: i === S.shot ? '#132034' : 'transparent', aria: 'Show photo ' + (i + 1) + ': ' + x[1], pick: () => set({ shot: i }) })),
+unit: rp(W[S.w][1]),
+weights: W.map((x, i) => ({ label: x[0], ...sel(i === S.w), pick: () => set({ w: i, added: false }) })),
+grinds: G.map((x, i) => ({ label: x, ...sel(i === S.g), pick: () => set({ g: i, added: false }) })),
+qty: S.qty, dec: () => set({ qty: Math.max(1, S.qty - 1), added: false }), inc: () => set({ qty: Math.min(20, S.qty + 1), added: false }),
+addSum: rp(W[S.w][1] * S.qty),
+add: () => set({ extra: S.extra + S.qty, added: true }), added: S.added,
+addOne: () => set({ extra: S.extra + 1 }), count: 3 + S.extra,
+related: [
+P('Kintamani Honey', 'Kintamani, Bali', 'Light', 'Rp 109.000', '/images/pack-kintamani-honey.webp'),
+P('Kintamani Natural', 'Kintamani, Bali', 'Medium', 'Rp 115.000', '/images/pack-kintamani-natural.webp'),
+P('Gayo Washed', 'Gayo, Aceh', 'Medium', 'Rp 98.000', '/images/pack-gayo-washed.webp'),
+P('Toraja Sapan', 'Toraja, South Sulawesi', 'Medium', 'Rp 112.000', '/images/pack-toraja-sapan.webp')
+]
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site footer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+<style>
+body{margin:0}
+.sf-in{display:grid;grid-template-columns:minmax(0,2.2fr) repeat(3,minmax(0,1fr));gap:40px;padding:72px 40px 40px;max-width:1440px;margin:0 auto;box-sizing:border-box}
+.sf-mark{font-size:88px}
+.sf-a{display:inline-flex;align-items:center;min-height:44px}
+.sf-a:hover{color:#F9A21B!important}
+.sf-root a:focus-visible{outline:3px solid #F9A21B;outline-offset:2px}
+@container (max-width:900px){.sf-in{grid-template-columns:repeat(3,minmax(0,1fr));padding:56px 40px 32px}.sf-first{grid-column:1/-1}}
+@container (max-width:600px){.sf-in{grid-template-columns:repeat(2,minmax(0,1fr));padding:48px 20px 28px;gap:32px 20px}.sf-mark{font-size:72px}}
+</style>
+</helmet>
+<footer id="contact" class="sf-root" style="container-type: inline-size; background: #132034; color: #FFF6DB; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-size: 16px; line-height: 1.5">
+<div class="sf-in">
+<div class="sf-first" style="display: flex; flex-direction: column; gap: 20px">
+<div class="sf-mark" style="font-weight: 900; font-stretch: 75%; line-height: 0.86; letter-spacing: -0.02em">ULTRA<br>COFFEE</div>
+<p style="margin: 0; max-width: 30ch; color: #C9CDD2">Indonesian coffee, roasted and sent across the country.</p>
+</div>
+<nav aria-label="Footer" style="display: flex; flex-direction: column">
+<h2 style="margin: 0 0 8px; font-size: 15px; font-weight: 700; color: #F9A21B">Browse</h2>
+<a class="sf-a" href="{{ l.home }}" style="color: #FFF6DB; text-decoration: none">Home</a>
+<a class="sf-a" href="{{ l.shop }}" style="color: #FFF6DB; text-decoration: none">Shop</a>
+<a class="sf-a" href="{{ l.home }}" style="color: #FFF6DB; text-decoration: none">About</a>
+<a class="sf-a" href="{{ l.track }}" style="color: #FFF6DB; text-decoration: none">Track an order</a>
+</nav>
+<div style="display: flex; flex-direction: column">
+<h2 style="margin: 0 0 8px; font-size: 15px; font-weight: 700; color: #F9A21B">Contact</h2>
+<div style="padding: 10px 0">[WhatsApp number]</div>
+<div style="padding: 10px 0">[Email address]</div>
+<div style="padding: 10px 0">[Store address]</div>
+</div>
+<div style="display: flex; flex-direction: column">
+<h2 style="margin: 0 0 8px; font-size: 15px; font-weight: 700; color: #F9A21B">Follow</h2>
+<a class="sf-a" href="#contact" style="color: #FFF6DB; text-decoration: none">Instagram</a>
+<a class="sf-a" href="#contact" style="color: #FFF6DB; text-decoration: none">TikTok</a>
+<a class="sf-a" href="#contact" style="color: #FFF6DB; text-decoration: none">Tokopedia</a>
+</div>
+<div style="grid-column: 1 / -1; padding-top: 24px; border-top: 1px solid #344155; font-size: 14px; color: #C9CDD2">© 2026 ULTRA COFFEE</div>
+</div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"sfx":{"editor":null},"$preview":{"width":1440,"height":420}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.props.sfx ?? '';
+const f = (n) => n + s + '.dc.html';
+return { l: { home: f('Main'), shop: f('Shop'), track: f('Tracking') } };
+}
+}
+</script>
+</body>
+</html>

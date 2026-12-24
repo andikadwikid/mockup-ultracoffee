@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ULTRA COFFEE Admin — Stock</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+<style>
+body{margin:0}
+.ak-shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:1080px}
+.ak-main{padding:36px 40px 64px;box-sizing:border-box;max-width:1360px}
+.ak-l{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.ak-in{width:100%;height:46px;box-sizing:border-box;padding:0 12px;border:1.5px solid #8B8672;border-radius:4px;background:#FFFFFF;color:#132034;font:500 15px Archivo,Arial,sans-serif}
+.ak-t{border-collapse:separate;border-spacing:0;overflow:clip}
+.ak-t th,.ak-t td{padding:9px 12px;text-align:left;border-bottom:1px solid #E4DFD2}
+.ak-t thead th{padding-block:14px;border-bottom:1.5px solid #132034}
+.ak-t tbody tr:last-child th,.ak-t tbody tr:last-child td{border-bottom:0}
+.ak-m th,.ak-m td{padding-block:14px}
+.ak-b:hover{background:#132034!important;color:#FFF6DB!important}
+.ak-root a:focus-visible,.ak-root button:focus-visible,.ak-root input:focus-visible{outline:3px solid #132034;outline-offset:2px}
+@container (max-width:1100px){.ak-shell{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.ak-main{padding:28px 24px 56px}}
+</style>
+</helmet>
+<div class="ak-root" style="container-type: inline-size; background: #F5F2E9; color: #132034; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-size: 15px; line-height: 1.45">
+<div class="ak-shell">
+<dc-import name="AdminNav" active="stock" hint-size="100%,100%"></dc-import>
+<main class="ak-main">
+<h1 style="margin: 0 0 14px; font-size: 56px; font-weight: 900; font-stretch: 62%; line-height: 0.9; text-transform: uppercase">Stock</h1>
+<p style="margin: 0 0 28px; max-width: 74ch; font-size: 16px">Available stock goes down by itself when an order comes in. It goes back up if the payment expires or the order is cancelled.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px" role="group" aria-label="Filter by stock level">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}" style="height: 44px; padding: 0 14px; border: 1.5px solid #132034; border-radius: 4px; background: {{ t.bg }}; color: {{ t.ink }}; font: 700 15px Archivo, Arial, sans-serif; cursor: pointer">{{ t.label }}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-bottom: 20px">
+<label class="ak-l" style="flex: 1 1 280px">Search<input class="ak-in" type="search" placeholder="Product, weight or grind" value="{{ q }}" onInput="{{ setQ }}"></label>
+<label class="ak-l" style="flex: 0 1 220px">Call it low at<span style="position: relative; display: block"><input class="ak-in" type="text" inputmode="numeric" value="{{ limit }}" onInput="{{ setLimit }}" style="padding-right: 116px"><span aria-hidden="true" style="position: absolute; right: 12px; top: 0; line-height: 46px; font-size: 15px; font-weight: 400; color: #4A5466">bags or fewer</span></span></label>
+</div>
+<section style="padding: 0 12px 16px; border-radius: 4px; background: #FFFFFF">
+<div style="overflow-x: auto">
+<table class="ak-t" style="width: 100%; min-width: 860px">
+<thead><tr><th scope="col" style="width: 27%; font-weight: 700">Product</th><th scope="col" style="width: 21%; font-weight: 700">Variant</th><th scope="col" style="width: 20%; font-weight: 700">On the shelf</th><th scope="col" style="width: 15%; font-weight: 700">In open orders</th><th scope="col" style="width: 17%; font-weight: 700">Available to sell</th></tr></thead>
+<tbody>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="10">
+<tr>
+<th scope="row"><div style="display: flex; align-items: center; gap: 14px; font-weight: 700"><img src="{{ r.img }}" alt="" style="flex: none; width: 36px; height: 45px; object-fit: contain"><span>{{ r.name }}</span></div></th>
+<td>{{ r.variant }}</td>
+<td><div role="group" aria-label="{{ r.aria }}" style="display: inline-flex; align-items: center; height: 44px; box-sizing: border-box; border: 1.5px solid {{ r.edge }}; border-radius: 4px; background: {{ r.fill }}"><button type="button" aria-label="Remove one bag" onClick="{{ r.dec }}" style="width: 42px; height: 100%; padding: 0; border: 0; background: none; color: #132034; font: 700 19px Archivo, Arial, sans-serif; cursor: pointer">−</button><input type="text" inputmode="numeric" aria-label="{{ r.aria }}" value="{{ r.shelf }}" onInput="{{ r.set }}" style="width: 52px; height: 100%; box-sizing: border-box; padding: 0; border: 0; background: none; color: #132034; font: 700 16px Archivo, Arial, sans-serif; text-align: center"><button type="button" aria-label="Add one bag" onClick="{{ r.inc }}" style="width: 42px; height: 100%; padding: 0; border: 0; background: none; color: #132034; font: 700 19px Archivo, Arial, sans-serif; cursor: pointer">+</button></div></td>
+<td>{{ r.held }}</td>
+<td><div style="display: flex; align-items: center; gap: 12px"><strong style="min-width: 30px; font-size: 18px; font-weight: 800">{{ r.free }}</strong><sc-if value="{{ r.tag }}" hint-placeholder-val="{{ false }}"><span style="padding: 4px 10px; border-radius: 4px; background: {{ r.tagBg }}; color: {{ r.tagInk }}; font-weight: 700; white-space: nowrap">{{ r.tag }}</span></sc-if></div></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<sc-if value="{{ none }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 48px 12px; font-size: 17px">Nothing here. Try another search or choose All.</p></sc-if>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 12px 0; border-top: 1px solid #E4DFD2">
+<div aria-live="polite">{{ range }}</div>
+<div style="display: flex; gap: 6px" role="group" aria-label="Pages">
+<sc-for list="{{ pages }}" as="p" hint-placeholder-count="4">
+<button type="button" aria-label="{{ p.aria }}" aria-current="{{ p.cur }}" onClick="{{ p.go }}" style="width: 44px; height: 44px; border: 0; border-radius: 4px; background: {{ p.bg }}; color: {{ p.ink }}; font: 700 15px Archivo, Arial, sans-serif; cursor: pointer">{{ p.n }}</button>
+</sc-for>
+</div>
+</div>
+</section>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 16px; min-height: 52px">
+<button type="button" onClick="{{ save }}" disabled="{{ clean }}" style="height: 52px; padding: 0 26px; border: 0; border-radius: 4px; background: {{ sb.bg }}; color: {{ sb.ink }}; font: 800 16px Archivo, Arial, sans-serif; cursor: {{ sb.cur }}">Save Stock</button>
+<sc-if value="{{ dirty }}" hint-placeholder-val="{{ false }}"><button class="ak-b" type="button" onClick="{{ undo }}" style="height: 52px; padding: 0 20px; border: 1.5px solid #132034; border-radius: 4px; background: transparent; color: #132034; font: 700 16px Archivo, Arial, sans-serif; cursor: pointer">Undo Changes</button></sc-if>
+<span role="status" style="font-size: 16px; font-weight: 600">{{ note }}</span>
+</div>
+<section style="margin-top: 28px; padding: 24px 12px 12px; border-radius: 4px; background: #FFFFFF">
+<h2 style="margin: 0 12px 4px; font-size: 22px; font-weight: 800">Recent stock changes</h2>
+<div style="overflow-x: auto">
+<table class="ak-t ak-m" style="width: 100%; min-width: 860px">
+<thead><tr><th scope="col" style="width: 16%; font-weight: 700">When</th><th scope="col" style="width: 34%; font-weight: 700">Variant</th><th scope="col" style="width: 10%; font-weight: 700">Change</th><th scope="col" style="width: 27%; font-weight: 700">Why</th><th scope="col" style="width: 13%; font-weight: 700">Available after</th></tr></thead>
+<tbody>
+<sc-for list="{{ log }}" as="m" hint-placeholder-count="6">
+<tr><td>{{ m.when }}</td><td style="font-weight: 600">{{ m.what }}</td><td style="font-size: 17px; font-weight: 800">{{ m.by }}</td><td>{{ m.why }}</td><td>{{ m.left }}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1680}}'>
+class Component extends DCLogic {
+state = { q: '', tab: 'All', limit: 10, page: 0, saved: {}, edit: {}, order: null, extra: [], note: '' };
+renderVals() {
+const S = this.state, set = (o) => this.setState(o);
+const W = ['250 g', '500 g', '1 kg'];
+const base = [
+['Gayo Natural', '/images/pack-gayo-natural.webp', [[9, 4], [31, 1], [18, 0]]],
+['Toraja Sapan', '/images/pack-toraja-sapan.webp', [[46, 2], [9, 2], [14, 0]]],
+['Mandailing Grade 1', '/images/pack-mandailing-g1.webp', [[38, 1], [24, 0], [16, 2]], ', whole bean'],
+['Mandailing Grade 1', '/images/pack-mandailing-g1.webp', [[22, 1], [15, 0], [12, 0]], ', French press'],
+['Mandailing Grade 1', '/images/pack-mandailing-g1.webp', [[41, 0], [19, 1], [17, 0]], ', tubruk'],
+['Flores Bajawa', '/images/pack-flores-bajawa.webp', [[52, 1], [27, 0], [13, 0]]],
+['Kintamani Honey', '/images/pack-kintamani-honey.webp', [[34, 1], [20, 0], [3, 1]]],
+['Toraja Kalosi', '/images/pack-toraja-kalosi.webp', [[40, 1], [22, 0], [15, 0]]],
+['Gayo Washed', '/images/pack-gayo-washed.webp', [[61, 2], [33, 0], [20, 1]]],
+['Kintamani Natural', '/images/pack-kintamani-natural.webp', [[29, 0], [18, 1], [12, 0]]],
+['Flores Manggarai', '/images/pack-flores-manggarai.webp', [[10, 1], [25, 0], [14, 0]]]
+].flatMap(([name, img, nums, grind], a) => nums.map(([shelf, held], b) => ({ id: a + '-' + b, name, img, variant: W[b] + (grind ?? ''), shelf, held })));
+const was = (r) => S.saved[r.id] ?? r.shelf;
+const all = base.map((r) => { const shelf = S.edit[r.id] ?? was(r); return { ...r, shelf, free: Math.max(0, shelf - r.held), old: was(r) }; });
+const lim = Number(S.limit) || 0;
+const kind = (r) => r.free === 0 ? 'Sold out' : r.free <= lim ? 'Low' : '';
+const q = S.q.trim().toLowerCase();
+const seen = all.filter((r) => !q || (r.name + ' ' + r.variant).toLowerCase().includes(q));
+const hit = (r, t) => t === 'All' || kind(r) === t;
+const rank = Object.fromEntries([...base].map((r) => [r.id, was(r) - r.held]));
+const list = seen.filter((r) => hit(r, S.tab)).sort((a, b) => rank[a.id] - rank[b.id]);
+const size = 10, n = Math.max(1, Math.ceil(list.length / size)), pg = Math.min(S.page, n - 1);
+const changed = all.filter((r) => r.shelf !== r.old), dirty = changed.length > 0;
+const put = (r, v) => set({ edit: { ...S.edit, [r.id]: Math.max(r.held, Math.min(9999, v)) }, note: '' });
+const type = (r, v) => set({ edit: { ...S.edit, [r.id]: Math.min(9999, Number(String(v).replace(/\D/g, '')) || 0) }, note: '' });
+const short = changed.filter((r) => r.shelf < r.held);
+const L = (when, what, by, why, left) => ({ when, what, by, why, left });
+return {
+q: S.q, setQ: (e) => set({ q: e.target.value, page: 0 }), limit: String(S.limit), setLimit: (e) => set({ limit: e.target.value.replace(/\D/g, '').slice(0, 3), page: 0 }),
+tabs: [['All', 'All'], ['Low', 'Low stock'], ['Sold out', 'Sold out']].map(([id, label]) => { const on = S.tab === id; return { label: label + ' ' + seen.filter((r) => hit(r, id)).length, on, bg: on ? '#132034' : 'transparent', ink: on ? '#FFF6DB' : '#132034', pick: () => set({ tab: id, page: 0 }) }; }),
+rows: list.slice(pg * size, pg * size + size).map((r) => { const k = kind(r), ch = r.shelf !== r.old; return { ...r, shelf: String(r.shelf), aria: 'Bags of ' + r.name + ' ' + r.variant + ' on the shelf', tag: k, tagBg: k === 'Low' ? '#F9A21B' : '#132034', tagInk: k === 'Low' ? '#132034' : '#FFF6DB', edge: ch ? '#132034' : '#8B8672', fill: ch ? '#FFF6DB' : '#FFFFFF', dec: () => put(r, r.shelf - 1), inc: () => put(r, r.shelf + 1), set: (e) => type(r, e.target.value) }; }),
+none: !list.length,
+range: list.length ? (pg * size + 1) + '–' + Math.min(list.length, pg * size + size) + ' of ' + list.length + ' variants' : '0 variants',
+pages: Array.from({ length: n }, (_, i) => ({ n: i + 1, aria: 'Page ' + (i + 1), cur: i === pg ? 'page' : 'false', bg: i === pg ? '#132034' : 'transparent', ink: i === pg ? '#FFF6DB' : '#132034', go: () => set({ page: i }) })),
+clean: !dirty, dirty, note: S.note || (dirty ? changed.length + (changed.length === 1 ? ' variant changed' : ' variants changed') : ''),
+sb: dirty ? { bg: '#F9A21B', ink: '#132034', cur: 'pointer' } : { bg: '#E9E6DD', ink: '#4A5466', cur: 'not-allowed' },
+undo: () => set({ edit: {}, note: '' }),
+save: () => {
+if (short.length) return set({ note: short[0].name + ' ' + short[0].variant + ' has ' + short[0].held + ' in open orders. Keep at least that many on the shelf.' });
+set({ saved: { ...S.saved, ...Object.fromEntries(changed.map((r) => [r.id, r.shelf])) }, edit: {}, note: 'Stock saved.', extra: [...changed.map((r) => L('Just now', r.name + ', ' + r.variant, (r.shelf > r.old ? '+' : '−') + Math.abs(r.shelf - r.old), 'Changed by admin', String(r.free))), ...S.extra] });
+},
+log: [...S.extra,
+L('Today, 15:42', 'Gayo Natural, 250 g', '−1', 'Order UC-261224-0187', '5'),
+L('Today, 15:42', 'Toraja Sapan, 500 g', '−1', 'Order UC-261224-0187', '7'),
+L('Today, 15:42', 'Mandailing Grade 1, 250 g, French press', '−1', 'Order UC-261224-0187', '21'),
+L('Today, 15:10', 'Gayo Natural, 250 g', '−1', 'Order UC-261224-0186', '6'),
+L('Today, 14:05', 'Flores Bajawa, 250 g', '+40', 'Changed by admin', '51'),
+L('Yesterday, 17:20', 'Kintamani Natural, 250 g', '+1', 'Payment expired, UC-261223-0168', '29')
+].slice(0, 8)
+};
+}
+}
+</script>
+</body>
+</html>

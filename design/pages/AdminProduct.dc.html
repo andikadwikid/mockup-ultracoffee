@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ULTRA COFFEE Admin — Product form</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+<style>
+body{margin:0}
+.ae-shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:1080px}
+.ae-main{padding:20px 40px 64px;box-sizing:border-box;max-width:1360px}
+.ae-two{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:24px;align-items:start}
+.ae-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
+.ae-full{grid-column:1/-1}
+.ae-l{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:600}
+.ae-in{width:100%;height:48px;box-sizing:border-box;padding:0 12px;border:1.5px solid #8B8672;border-radius:4px;background:#FFFFFF;color:#132034;font:500 16px Archivo,Arial,sans-serif}
+textarea.ae-in{height:112px;padding:12px;line-height:1.45;resize:vertical}
+.ae-in[aria-invalid="true"]{border:2px solid #B3261E}
+.ae-ph{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.ae-w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.2fr) 88px;gap:12px;align-items:center}
+.ae-st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px}
+.ae-b:hover{background:#132034!important;color:#FFF6DB!important}
+.ae-add:hover,.ae-add:focus-within{border-color:#132034!important;background:#FFF6DB!important}
+.ae-root a:focus-visible,.ae-root button:focus-visible,.ae-root input:focus-visible,.ae-root select:focus-visible,.ae-root textarea:focus-visible{outline:3px solid #132034;outline-offset:2px}
+@container (max-width:1100px){.ae-shell{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.ae-main{padding:16px 24px 56px}.ae-two{grid-template-columns:minmax(0,1fr) 288px}}
+@container (max-width:860px){.ae-two{grid-template-columns:minmax(0,1fr)}.ae-ph{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</helmet>
+<div class="ae-root" style="container-type: inline-size; background: #F5F2E9; color: #132034; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-size: 16px; line-height: 1.45">
+<div class="ae-shell">
+<dc-import name="AdminNav" active="products" hint-size="100%,100%"></dc-import>
+<main class="ae-main">
+<a href="AdminProducts.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-bottom: 8px; color: #132034; font-size: 15px; font-weight: 700; text-decoration: none"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M10 3 5 8l5 5"></path></svg>All products</a>
+<h1 style="margin: 0 0 28px; font-size: 56px; font-weight: 900; font-stretch: 62%; line-height: 0.9; word-spacing: 0.08em; text-transform: uppercase">{{ title }}</h1>
+<div class="ae-two">
+<div style="display: flex; flex-direction: column; gap: 24px; min-width: 0">
+<section style="padding: 24px; border-radius: 4px; background: #FFFFFF">
+<h2 style="margin: 0 0 4px; font-size: 22px; font-weight: 800">Photos</h2>
+<p style="margin: 0 0 16px; color: #4A5466">The first photo is the one on the product card. Choose another to put it first.</p>
+<div class="ae-ph">
+<sc-for list="{{ photos }}" as="p" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<button type="button" aria-label="{{ p.aria }}" onClick="{{ p.first }}" style="display: block; width: 100%; aspect-ratio: 4 / 5; padding: 0; border: {{ p.ring }}; border-radius: 4px; background: #FFFFFF; overflow: hidden; cursor: pointer"><img src="{{ p.src }}" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover"></button>
+<div style="display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-size: 14px; font-weight: 700"><span>{{ p.tag }}</span><button type="button" aria-label="{{ p.rmAria }}" onClick="{{ p.remove }}" style="min-height: 44px; padding: 0; border: 0; background: none; color: #132034; font: 600 14px Archivo, Arial, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Remove</button></div>
+</div>
+</sc-for>
+<label class="ae-add" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; aspect-ratio: 4 / 5; align-self: start; box-sizing: border-box; border: 1.5px dashed #8B8672; border-radius: 4px; font-size: 15px; font-weight: 700; text-align: center; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 4v16M4 12h16"></path></svg>Add photo<input type="file" accept="image/*" onChange="{{ addPhoto }}" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer"></label>
+</div>
+</section>
+<section style="padding: 24px; border-radius: 4px; background: #FFFFFF">
+<h2 style="margin: 0 0 16px; font-size: 22px; font-weight: 800">Details</h2>
+<div class="ae-f">
+<label class="ae-l ae-full">Product name<input class="ae-in" type="text" placeholder="Gayo Natural" value="{{ f.name }}" onInput="{{ on.name }}" aria-invalid="{{ bad.name }}"><sc-if value="{{ bad.name }}" hint-placeholder-val="{{ false }}"><span style="color: #B3261E">Enter a product name</span></sc-if></label>
+<label class="ae-l">Origin<select class="ae-in" value="{{ f.origin }}" onChange="{{ on.origin }}"><option value="Gayo, Aceh">Gayo, Aceh</option><option value="Toraja, South Sulawesi">Toraja, South Sulawesi</option><option value="Kintamani, Bali">Kintamani, Bali</option><option value="Flores, East Nusa Tenggara">Flores, East Nusa Tenggara</option><option value="Mandailing, North Sumatra">Mandailing, North Sumatra</option></select></label>
+<label class="ae-l">Roast level<select class="ae-in" value="{{ f.roast }}" onChange="{{ on.roast }}"><option value="Light">Light</option><option value="Medium">Medium</option><option value="Dark">Dark</option></select></label>
+<label class="ae-l">Processing method<select class="ae-in" value="{{ f.proc }}" onChange="{{ on.proc }}"><option value="Natural">Natural</option><option value="Washed">Washed</option><option value="Honey">Honey</option><option value="Wet-hulled">Wet-hulled</option></select></label>
+<label class="ae-l">Altitude<input class="ae-in" type="text" placeholder="1.200–1.750 masl" value="{{ f.alt }}" onInput="{{ on.alt }}"></label>
+<label class="ae-l ae-full">Tasting notes<input class="ae-in" type="text" placeholder="Three notes, separated by commas" value="{{ f.notes }}" onInput="{{ on.notes }}"></label>
+<label class="ae-l ae-full">Description<textarea class="ae-in" placeholder="How it is processed, what to expect in the cup" value="{{ f.desc }}" onInput="{{ on.desc }}"></textarea></label>
+</div>
+</section>
+<section style="padding: 24px; border-radius: 4px; background: #FFFFFF">
+<h2 style="margin: 0 0 4px; font-size: 22px; font-weight: 800">Weights and prices</h2>
+<p style="margin: 0 0 16px; color: #4A5466">Parcel weight includes the bag. Couriers use it to work out shipping.</p>
+<div class="ae-w" aria-hidden="true" style="padding-bottom: 8px; font-size: 15px; font-weight: 600"><span>Weight</span><span>Price</span><span>Parcel weight</span><span></span></div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{ weights }}" as="w" hint-placeholder-count="3">
+<div class="ae-w">
+<input class="ae-in" type="text" aria-label="Weight" placeholder="250 g" value="{{ w.label }}" onInput="{{ w.setLabel }}">
+<span style="position: relative; display: block"><span aria-hidden="true" style="position: absolute; left: 13px; top: 0; line-height: 48px; color: #4A5466">Rp</span><input class="ae-in" type="text" inputmode="numeric" aria-label="{{ w.priceAria }}" value="{{ w.price }}" onInput="{{ w.setPrice }}" aria-invalid="{{ w.bad }}" style="padding-left: 42px"></span>
+<span style="position: relative; display: block"><input class="ae-in" type="text" inputmode="numeric" aria-label="{{ w.shipAria }}" value="{{ w.ship }}" onInput="{{ w.setShip }}" style="padding-right: 62px"><span aria-hidden="true" style="position: absolute; right: 13px; top: 0; line-height: 48px; color: #4A5466">gram</span></span>
+<button type="button" aria-label="{{ w.rmAria }}" onClick="{{ w.remove }}" style="min-height: 44px; padding: 0; border: 0; background: none; color: #132034; font: 600 15px Archivo, Arial, sans-serif; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Remove</button>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{ badW }}" hint-placeholder-val="{{ false }}"><p style="margin: 12px 0 0; font-weight: 600; color: #B3261E">Add at least one weight, and give each one a price.</p></sc-if>
+<button class="ae-b" type="button" onClick="{{ addW }}" style="height: 48px; margin-top: 16px; padding: 0 20px; border: 1.5px solid #132034; border-radius: 4px; background: transparent; color: #132034; font: 700 15px Archivo, Arial, sans-serif; cursor: pointer">Add Weight</button>
+</section>
+<section style="padding: 24px; border-radius: 4px; background: #FFFFFF">
+<h2 id="ae-g" style="margin: 0 0 4px; font-size: 22px; font-weight: 800">Grinds</h2>
+<p style="margin: 0 0 16px; color: #4A5466">Customers choose from the ones you turn on. The price stays the same.</p>
+<div role="group" aria-labelledby="ae-g" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ grinds }}" as="g" hint-placeholder-count="5">
+<button type="button" aria-pressed="{{ g.on }}" onClick="{{ g.flip }}" style="height: 48px; padding: 0 16px; border: 1.5px solid #132034; border-radius: 4px; background: {{ g.bg }}; color: {{ g.ink }}; font: 600 15px Archivo, Arial, sans-serif; cursor: pointer">{{ g.id }}</button>
+</sc-for>
+</div>
+</section>
+<section style="padding: 24px; border-radius: 4px; background: #FFFFFF">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 6px">
+<h2 style="margin: 0; font-size: 22px; font-weight: 800">Shelf stock per variant</h2>
+<div role="group" aria-label="Count stock by" style="display: flex; border: 1.5px solid #132034; border-radius: 4px; overflow: hidden">
+<button type="button" aria-pressed="{{ byW.on }}" onClick="{{ byW.pick }}" style="height: 44px; padding: 0 16px; border: 0; background: {{ byW.bg }}; color: {{ byW.ink }}; font: 700 15px Archivo, Arial, sans-serif; cursor: pointer">By weight</button>
+<button type="button" aria-pressed="{{ byG.on }}" onClick="{{ byG.pick }}" style="height: 44px; padding: 0 16px; border: 0; background: {{ byG.bg }}; color: {{ byG.ink }}; font: 700 15px Archivo, Arial, sans-serif; cursor: pointer">By weight and grind</button>
+</div>
+</div>
+<p style="margin: 0 0 16px; color: #4A5466">{{ modeHint }}</p>
+<div class="ae-st">
+<sc-for list="{{ variants }}" as="v" hint-placeholder-count="3">
+<label class="ae-l">{{ v.label }}<span style="position: relative; display: block"><input class="ae-in" type="text" inputmode="numeric" value="{{ v.n }}" onInput="{{ v.set }}" style="padding-right: 56px"><span aria-hidden="true" style="position: absolute; right: 13px; top: 0; line-height: 48px; font-weight: 400; color: #4A5466">bags</span></span></label>
+</sc-for>
+</div>
+</section>
+</div>
+<div style="display: flex; flex-direction: column; gap: 24px; min-width: 0">
+<section style="padding: 24px; border-radius: 4px; background: #FFFFFF">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 4px">
+<h2 id="ae-v" style="margin: 0; font-size: 18px; font-weight: 800">Visible in the shop</h2>
+<button type="button" role="switch" aria-checked="{{ f.vis }}" aria-labelledby="ae-v" onClick="{{ flipVis }}" style="display: flex; align-items: center; height: 44px; padding: 0; border: 0; background: none; cursor: pointer"><span style="display: flex; justify-content: {{ sw.side }}; width: 48px; height: 26px; box-sizing: border-box; padding: 3px; border: 1.5px solid #132034; border-radius: 4px; background: {{ sw.track }}"><span style="width: 17px; height: 17px; border-radius: 2px; background: {{ sw.knob }}"></span></span></button>
+</div>
+<p style="margin: 0 0 18px; font-size: 15px; color: #4A5466">{{ visHint }}</p>
+<button class="ae-b" type="button" onClick="{{ save }}" style="width: 100%; height: 52px; border: 0; border-radius: 4px; background: #F9A21B; color: #132034; font: 800 16px Archivo, Arial, sans-serif; cursor: pointer">Save Product</button>
+<sc-if value="{{ msg }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 14px 0 0; font-weight: 600">{{ msg }}</p></sc-if>
+</section>
+<section style="padding: 24px; border-radius: 4px; background: #FFF6DB; box-shadow: inset 0 0 0 1px #E8DEBD">
+<h2 style="margin: 0 0 16px; font-size: 18px; font-weight: 800">How it looks in the shop</h2>
+<dc-import name="ProductCard" p="{{ card }}" href="Product.dc.html" hint-size="100%,560px"></dc-import>
+</section>
+<sc-if value="{{ isEdit }}" hint-placeholder-val="{{ true }}">
+<section style="padding: 24px; border-radius: 4px; background: #FFFFFF">
+<h2 style="margin: 0 0 6px; font-size: 18px; font-weight: 800">Delete this product</h2>
+<p style="margin: 0 0 14px; font-size: 15px; color: #4A5466">Removes its photos, prices and stock for good. Past orders keep their record.</p>
+<sc-if value="{{ calm }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ askDel }}" style="width: 100%; height: 48px; border: 1.5px solid #B3261E; border-radius: 4px; background: transparent; color: #B3261E; font: 700 16px Archivo, Arial, sans-serif; cursor: pointer">Delete Product</button></sc-if>
+<sc-if value="{{ asking }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 8px"><a href="AdminProducts.dc.html" style="flex: 1; display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 4px; background: #B3261E; color: #FFFFFF; font-weight: 800; text-decoration: none">Yes, Delete</a><button class="ae-b" type="button" onClick="{{ keep }}" style="flex: 1; height: 48px; border: 1.5px solid #132034; border-radius: 4px; background: transparent; color: #132034; font: 700 16px Archivo, Arial, sans-serif; cursor: pointer">Keep</button></div></sc-if>
+</section>
+</sc-if>
+</div>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["edit","new"],"default":"edit"},"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+state = { f: null, tried: false, msg: '', ask: false };
+renderVals() {
+const S = this.state, isNew = this.props.mode === 'new';
+const all = ['Whole bean', 'V60', 'French press', 'Espresso', 'Tubruk'];
+const blank = { name: '', origin: 'Gayo, Aceh', roast: 'Medium', proc: 'Washed', alt: '', notes: '', desc: '', vis: false, photos: [], w: [{ id: 1, label: '250 g', price: 0, ship: 270 }], g: ['Whole bean'], by: 'w', stock: {} };
+const gayo = { name: 'Gayo Natural', origin: 'Gayo, Aceh', roast: 'Light', proc: 'Natural', alt: '1.200–1.750 masl', notes: 'Strawberry, cacao nib, brown sugar', desc: 'The cherries dry in the sun with the fruit still on, so the bean takes on its sweetness. Expect ripe strawberry up front, cacao nib in the middle, and brown sugar as the cup cools.', vis: true, photos: ['/images/pack-gayo-natural.webp', '/images/angle.webp', '/images/beans.webp', '/images/story.webp'], w: [{ id: 1, label: '250 g', price: 118000, ship: 270 }, { id: 2, label: '500 g', price: 225000, ship: 530 }, { id: 3, label: '1 kg', price: 430000, ship: 1040 }], g: all, by: 'w', stock: { '1': 9, '2': 31, '3': 18 } };
+const f = S.f ?? (isNew ? blank : gayo);
+const put = (o) => this.setState((s) => ({ f: { ...(s.f ?? f), ...o }, msg: '' }));
+const txt = (k) => (e) => put({ [k]: e.target.value });
+const num = (v) => Number(String(v).replace(/\D/g, '').slice(0, 9)) || 0;
+const show = (n) => n ? n.toLocaleString('id-ID') : '';
+const setW = (id, o) => put({ w: f.w.map((x) => x.id === id ? { ...x, ...o } : x) });
+const look = (on) => ({ on, bg: on ? '#132034' : 'transparent', ink: on ? '#FFF6DB' : '#132034' });
+const errName = !f.name.trim(), errW = !f.w.length || f.w.some((x) => !x.price || !x.label.trim());
+const grinds = all.filter((g) => f.g.includes(g));
+const variants = f.by === 'w' ? f.w.map((x) => ({ k: String(x.id), label: x.label || 'New weight' })) : f.w.flatMap((x) => grinds.map((g) => ({ k: x.id + '|' + g, label: (x.label || 'New weight') + ', ' + g })));
+return {
+title: isNew ? 'Add product' : 'Edit ' + (f.name || 'product'), isEdit: !isNew, f,
+on: { name: txt('name'), origin: txt('origin'), roast: txt('roast'), proc: txt('proc'), alt: txt('alt'), notes: txt('notes'), desc: txt('desc') },
+bad: { name: S.tried && errName }, badW: S.tried && errW,
+photos: f.photos.map((src, i) => ({ src, tag: i === 0 ? 'Main' : '', ring: i === 0 ? '3px solid #132034' : '1px solid #E4DFD2', aria: i === 0 ? 'Main photo' : 'Make photo ' + (i + 1) + ' the main photo', rmAria: 'Remove photo ' + (i + 1), first: () => put({ photos: [src, ...f.photos.filter((_, j) => j !== i)] }), remove: () => put({ photos: f.photos.filter((_, j) => j !== i) }) })),
+addPhoto: (e) => {
+const file = e.target.files && e.target.files[0];
+if (!file) return;
+const r = new FileReader();
+r.onload = () => this.setState((s) => { const cur = s.f ?? f; return { f: { ...cur, photos: [...cur.photos, r.result] }, msg: '' }; });
+r.readAsDataURL(file);
+},
+weights: f.w.map((x) => ({ label: x.label, price: show(x.price), ship: show(x.ship), bad: S.tried && !x.price, priceAria: 'Price for ' + x.label, shipAria: 'Parcel weight for ' + x.label + ', in grams', rmAria: 'Remove ' + x.label, setLabel: (e) => setW(x.id, { label: e.target.value }), setPrice: (e) => setW(x.id, { price: num(e.target.value) }), setShip: (e) => setW(x.id, { ship: num(e.target.value) }), remove: () => put({ w: f.w.filter((y) => y.id !== x.id) }) })),
+addW: () => put({ w: [...f.w, { id: Math.max(0, ...f.w.map((x) => x.id)) + 1, label: '', price: 0, ship: 0 }] }),
+grinds: all.map((id) => ({ id, ...look(f.g.includes(id)), flip: () => put({ g: f.g.includes(id) ? f.g.filter((x) => x !== id) : [...f.g, id] }) })),
+byW: { ...look(f.by === 'w'), pick: () => put({ by: 'w' }) }, byG: { ...look(f.by === 'g'), pick: () => put({ by: 'g' }) },
+modeHint: f.by === 'w' ? 'You grind when you pack, so all grinds of one weight share the same stock.' : 'You keep ground coffee ready, so each grind has its own stock.',
+variants: variants.map((v) => ({ label: v.label, n: String(f.stock[v.k] ?? 0), set: (e) => put({ stock: { ...f.stock, [v.k]: num(e.target.value) } }) })),
+flipVis: () => put({ vis: !f.vis }), sw: f.vis ? { side: 'flex-end', track: '#132034', knob: '#F9A21B' } : { side: 'flex-start', track: '#FFFFFF', knob: '#132034' },
+visHint: f.vis ? 'Customers can find and buy it.' : 'Only you can see it until you turn this on.',
+card: { name: f.name || 'Product name', origin: f.origin, roast: f.roast, price: f.w[0] && f.w[0].price ? 'Rp ' + show(f.w[0].price) : 'Rp 0', img: f.photos[0] || '' },
+msg: S.msg,
+save: () => this.setState({ f, tried: true, msg: errName || errW ? 'Not saved yet. Check the fields marked in red.' : f.vis ? 'Saved. The shop shows the changes now.' : 'Saved. It stays hidden from the shop.' }),
+calm: !S.ask, asking: S.ask, askDel: () => this.setState({ ask: true }), keep: () => this.setState({ ask: false })
+};
+}
+}
+</script>
+</body>
+</html>

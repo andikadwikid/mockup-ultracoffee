@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ULTRA COFFEE Admin — Orders</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+<style>
+body{margin:0}
+.as-shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:1080px}
+.as-main{padding:36px 40px 64px;box-sizing:border-box;max-width:1360px}
+.as-tools{display:grid;grid-template-columns:minmax(200px,1fr) 170px 170px auto;gap:12px;align-items:end}
+.as-l{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.as-in{width:100%;height:46px;box-sizing:border-box;padding:0 12px;border:1.5px solid #8B8672;border-radius:4px;background:#FFFFFF;color:#132034;font:500 15px Archivo,Arial,sans-serif}
+.as-t{border-collapse:separate;border-spacing:0;overflow:clip}
+.as-t th,.as-t td{padding:15px 12px;text-align:left;border-bottom:1px solid #E4DFD2;white-space:nowrap}
+.as-t thead th{padding-block:4px;border-bottom:1.5px solid #132034}
+.as-t tbody tr:last-child th,.as-t tbody tr:last-child td{border-bottom:0}
+.as-t tbody tr:hover th,.as-t tbody tr:hover td{background:#FFF6DB}
+.as-b:hover{background:#132034!important;color:#FFF6DB!important}
+.as-root a:focus-visible,.as-root button:focus-visible,.as-root input:focus-visible{outline:3px solid #132034;outline-offset:2px}
+@container (max-width:1100px){.as-shell{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.as-main{padding:28px 24px 56px}.as-t th,.as-t td{padding-inline:8px}}
+@container (max-width:760px){.as-tools{grid-template-columns:repeat(2,minmax(0,1fr))}.as-wide{grid-column:1/-1}}
+</style>
+</helmet>
+<div class="as-root" style="container-type: inline-size; background: #F5F2E9; color: #132034; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-size: 15px; line-height: 1.45">
+<div class="as-shell">
+<dc-import name="AdminNav" active="orders" hint-size="100%,100%"></dc-import>
+<main class="as-main">
+<h1 style="margin: 0 0 28px; font-size: 56px; font-weight: 900; font-stretch: 62%; line-height: 0.9; word-spacing: 0.08em; text-transform: uppercase">Orders</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px" role="group" aria-label="Filter by order status">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="6">
+<button type="button" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}" style="height: 44px; padding: 0 14px; border: 1.5px solid #132034; border-radius: 4px; background: {{ t.bg }}; color: {{ t.ink }}; font: 700 15px Archivo, Arial, sans-serif; cursor: pointer">{{ t.label }}</button>
+</sc-for>
+</div>
+<div class="as-tools" style="margin-bottom: 20px">
+<label class="as-l as-wide">Search<input class="as-in" type="search" placeholder="Order number or customer" value="{{ q }}" onInput="{{ setQ }}"></label>
+<label class="as-l">From<input class="as-in" type="date" value="{{ from }}" onInput="{{ setFrom }}"></label>
+<label class="as-l">To<input class="as-in" type="date" value="{{ to }}" onInput="{{ setTo }}"></label>
+<button class="as-b as-wide" type="button" onClick="{{ clear }}" style="height: 46px; padding: 0 18px; border: 1.5px solid #132034; border-radius: 4px; background: transparent; color: #132034; font: 700 15px Archivo, Arial, sans-serif; cursor: pointer">Clear filters</button>
+</div>
+<section style="padding: 12px 12px 16px; border-radius: 4px; background: #FFFFFF">
+<div style="overflow-x: auto">
+<table class="as-t" style="width: 100%; min-width: 940px">
+<thead><tr>
+<th scope="col" aria-sort="{{ ar.no }}" style="width: 17%"><button type="button" onClick="{{ by.no }}" style="height: 44px; padding: 0; border: 0; background: none; color: #132034; font: 700 14px Archivo, Arial, sans-serif; cursor: pointer">Order Number {{ mk.no }}</button></th>
+<th scope="col" aria-sort="{{ ar.cust }}" style="width: 19%"><button type="button" onClick="{{ by.cust }}" style="height: 44px; padding: 0; border: 0; background: none; color: #132034; font: 700 14px Archivo, Arial, sans-serif; cursor: pointer">Customer {{ mk.cust }}</button></th>
+<th scope="col" aria-sort="{{ ar.date }}" style="width: 16%"><button type="button" onClick="{{ by.date }}" style="height: 44px; padding: 0; border: 0; background: none; color: #132034; font: 700 14px Archivo, Arial, sans-serif; cursor: pointer">Order Date {{ mk.date }}</button></th>
+<th scope="col" aria-sort="{{ ar.total }}" style="width: 13%"><button type="button" onClick="{{ by.total }}" style="height: 44px; padding: 0; border: 0; background: none; color: #132034; font: 700 14px Archivo, Arial, sans-serif; cursor: pointer">Total {{ mk.total }}</button></th>
+<th scope="col" style="width: 11%; font-size: 14px; font-weight: 700">Payment Status</th>
+<th scope="col" style="width: 16%; font-size: 14px; font-weight: 700">Order Status</th>
+<th scope="col" style="width: 8%; font-size: 14px; font-weight: 700">Actions</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="10">
+<tr>
+<th scope="row" style="font-weight: 700">{{ r.no }}</th>
+<td>{{ r.cust }}</td>
+<td>{{ r.when }}</td>
+<td style="font-weight: 700">{{ r.sum }}</td>
+<td style="font-weight: 600">{{ r.pay }}</td>
+<td><span style="display: inline-block; padding: 4px 10px; border-radius: 4px; background: {{ r.bg }}; color: {{ r.ink }}; box-shadow: inset 0 0 0 1.5px {{ r.edge }}; font-weight: 700">{{ r.status }}</span></td>
+<td><a class="as-b" href="AdminOrder.dc.html" aria-label="{{ r.aria }}" style="display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border: 1.5px solid #132034; border-radius: 4px; color: #132034; font-weight: 700; text-decoration: none">{{ r.act }}</a></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<sc-if value="{{ none }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 48px 12px; font-size: 17px">No orders match these filters. Clear them or widen the dates.</p></sc-if>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 12px 0; border-top: 1px solid #E4DFD2">
+<div aria-live="polite">{{ range }}</div>
+<div style="display: flex; gap: 6px" role="group" aria-label="Pages">
+<button class="as-b" type="button" onClick="{{ prev }}" disabled="{{ noPrev }}" style="height: 44px; padding: 0 14px; border: 0; border-radius: 4px; background: transparent; color: {{ prevInk }}; font: 700 15px Archivo, Arial, sans-serif; cursor: pointer">Previous</button>
+<sc-for list="{{ pages }}" as="p" hint-placeholder-count="3">
+<button type="button" aria-label="{{ p.aria }}" aria-current="{{ p.cur }}" onClick="{{ p.go }}" style="width: 44px; height: 44px; border: 0; border-radius: 4px; background: {{ p.bg }}; color: {{ p.ink }}; font: 700 15px Archivo, Arial, sans-serif; cursor: pointer">{{ p.n }}</button>
+</sc-for>
+<button class="as-b" type="button" onClick="{{ next }}" disabled="{{ noNext }}" style="height: 44px; padding: 0 14px; border: 0; border-radius: 4px; background: transparent; color: {{ nextInk }}; font: 700 15px Archivo, Arial, sans-serif; cursor: pointer">Next</button>
+</div>
+</div>
+</section>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+state = { q: '', st: 'All', from: '', to: '', key: 'no', dir: -1, page: 0 };
+constructor(p) {
+super(p);
+const names = ['Rani Prasetyo', 'Bagas Wirawan', 'Dewi Lestariani', 'Kopi Sudut, Bandung', 'Made Artawan', 'Sinta Halim', 'Yusuf Ramadhan', 'Clara Wijaya', 'Andre Siregar', 'Nadia Putri', 'Warung Pagi, Depok', 'Fajar Nugroho', 'Maria Tandi', 'Rizky Hakim', 'Ayu Kartika', 'Hendra Gunawan', 'Lala Simatupang', 'Dimas Arya', 'Putu Sekar', 'Kantor Lantai 3', 'Intan Maharani', 'Joko Susilo', 'Tasya Amelia', 'Reno Mahendra', 'Gina Saputri', 'Oscar Tanuwijaya', 'Nurul Aini', 'Bima Satria'];
+const sums = [443, 136, 248, 1752, 127, 212, 235, 118, 361, 109, 2140, 197, 330, 112, 98, 455, 224, 143, 306, 1290, 95, 218, 121, 340, 127, 509, 113, 204];
+const head = 'PWPPSSPPSPSPSP', gone = [19, 47, 83, 120, 160];
+const map = { P: 'Processing', W: 'Awaiting payment', S: 'Shipped', D: 'Delivered', C: 'Cancelled' };
+const times = ['15:42', '15:10', '13:27', '11:55', '10:18', '09:02', '08:51', '08:40', '08:12', '07:35', '07:20', '06:48'];
+let shipped = 0;
+this.all = Array.from({ length: 187 }, (_, i) => {
+let c = head[i] ?? (gone.includes(i) ? 'C' : shipped < 31 && i % 4 !== 3 ? 'S' : 'D');
+if (c === 'S') shipped += 1;
+const today = i < 12, k = today ? i : (i - 12) % 8;
+const day = today ? 24 : 23 - Math.floor((i - 12) / 8), dd = String(day).padStart(2, '0'), status = map[c];
+return { no: 'UC-2612' + dd + '-' + String(187 - i).padStart(4, '0'), n: 187 - i, cust: names[(i * (i < 28 ? 1 : 11)) % 28], iso: '2026-12-' + dd, date: day * 100 - k, when: day + ' Dec 2026, ' + times[today ? k : k + 2], total: sums[(i * (i < 28 ? 1 : 5)) % 28] * 1000, status, pay: status === 'Awaiting payment' ? 'Unpaid' : status === 'Cancelled' ? 'Expired' : 'Paid' };
+});
+}
+renderVals() {
+const S = this.state, set = (o) => this.setState({ page: 0, ...o });
+const look = { 'Processing': ['#F9A21B', '#132034', '#F9A21B'], 'Awaiting payment': ['transparent', '#132034', '#132034'], 'Shipped': ['#132034', '#FFF6DB', '#132034'], 'Delivered': ['#FFF6DB', '#132034', '#FFF6DB'], 'Cancelled': ['#E9E6DD', '#4A5466', '#E9E6DD'] };
+const q = S.q.trim().toLowerCase();
+const base = this.all.filter((o) => (!q || (o.no + ' ' + o.cust).toLowerCase().includes(q)) && (!S.from || o.iso >= S.from) && (!S.to || o.iso <= S.to));
+const list = base.filter((o) => S.st === 'All' || o.status === S.st).sort((a, b) => (a[S.key] < b[S.key] ? -1 : a[S.key] > b[S.key] ? 1 : 0) * S.dir);
+const size = 10, n = Math.max(1, Math.ceil(list.length / size)), pg = Math.min(S.page, n - 1);
+const cols = ['no', 'cust', 'date', 'total'], by = {}, ar = {}, mk = {};
+cols.forEach((k) => { const on = S.key === k; by[k] = () => set({ key: k, dir: on ? -S.dir : 1 }); ar[k] = on ? (S.dir > 0 ? 'ascending' : 'descending') : 'none'; mk[k] = on ? (S.dir > 0 ? '↑' : '↓') : ''; });
+return {
+q: S.q, from: S.from, to: S.to, setQ: (e) => set({ q: e.target.value }), setFrom: (e) => set({ from: e.target.value }), setTo: (e) => set({ to: e.target.value }),
+clear: () => set({ q: '', st: 'All', from: '', to: '' }), by, ar, mk,
+tabs: ['All', ...Object.keys(look)].map((id) => { const on = S.st === id; return { label: id + ' ' + (id === 'All' ? base.length : base.filter((o) => o.status === id).length), on, bg: on ? '#132034' : 'transparent', ink: on ? '#FFF6DB' : '#132034', pick: () => set({ st: id }) }; }),
+rows: list.slice(pg * size, pg * size + size).map((o) => ({ ...o, sum: 'Rp ' + o.total.toLocaleString('id-ID'), bg: look[o.status][0], ink: look[o.status][1], edge: look[o.status][2], act: o.status === 'Processing' ? 'Ship' : 'View', aria: (o.status === 'Processing' ? 'Ship ' : 'View ') + o.no })),
+none: !list.length,
+range: list.length ? (pg * size + 1) + '–' + Math.min(list.length, pg * size + size) + ' of ' + list.length + ' orders' : '0 orders',
+pages: Array.from({ length: Math.min(5, n) }, (_, j) => { const i = Math.max(0, Math.min(pg - 2, n - 5)) + j; return { n: i + 1, aria: 'Page ' + (i + 1), cur: i === pg ? 'page' : 'false', bg: i === pg ? '#132034' : 'transparent', ink: i === pg ? '#FFF6DB' : '#132034', go: () => this.setState({ page: i }) }; }),
+prev: () => this.setState({ page: Math.max(0, pg - 1) }), next: () => this.setState({ page: Math.min(n - 1, pg + 1) }),
+noPrev: pg === 0, noNext: pg >= n - 1, prevInk: pg === 0 ? '#6B7280' : '#132034', nextInk: pg >= n - 1 ? '#6B7280' : '#132034'
+};
+}
+}
+</script>
+</body>
+</html>

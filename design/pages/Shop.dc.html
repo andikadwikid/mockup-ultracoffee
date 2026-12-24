@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ULTRA COFFEE — Shop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+<style>
+body{margin:0}
+.sp-w{max-width:1440px;margin:0 auto;padding:56px 40px 120px;box-sizing:border-box}
+.sp-h1{font-size:136px}
+.sp-body{display:grid;grid-template-columns:248px minmax(0,1fr);gap:56px;align-items:start}
+.sp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 24px}
+.sp-open,.sp-x,.sp-done{display:none}
+.sp-search{width:340px}
+.sp-in:focus-visible,.sp-root button:focus-visible,.sp-root select:focus-visible,.sp-root input:focus-visible{outline:3px solid #132034;outline-offset:2px}
+.sp-chip:hover,.sp-clear:hover{background:#132034!important;color:#FFF6DB!important}
+@container (max-width:1000px){.sp-h1{font-size:104px}.sp-body{grid-template-columns:212px minmax(0,1fr);gap:32px}.sp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:700px){.sp-w{padding:32px 20px 72px}.sp-h1{font-size:84px}.sp-body{grid-template-columns:minmax(0,1fr)}.sp-grid{gap:36px 12px}.sp-search{width:100%}
+.sp-open{display:flex}.sp-side{display:none}.sp-side.is-open{display:block;position:absolute;inset:0;z-index:5;background:rgba(19,32,52,.62)}
+.sp-panel{position:sticky;top:0;margin-left:auto;width:min(324px,88%);height:844px;max-height:100%;box-sizing:border-box;padding:12px 20px 0;background:#FFF6DB;overflow:auto}
+.sp-x{display:flex}.sp-done{display:flex}.sp-sort{flex:1 1 100%}.sp-open{flex:1;justify-content:center}.sp-sort label{flex:1.6}.sp-sort select{flex:1;max-width:none!important;min-width:0}}
+</style>
+</helmet>
+<div class="sp-root" style="container-type: inline-size; position: relative; background: #FFF6DB; color: #132034; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-size: 16px; line-height: 1.5">
+<dc-import name="SiteHeader" active="shop" count="{{ count }}" sfx="{{ sfx }}" hint-size="100%,73px"></dc-import>
+<main class="sp-w">
+<div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 40px">
+<h1 class="sp-h1" style="margin: 0 0 0 -0.03em; font-weight: 900; font-stretch: 62%; line-height: 0.84; letter-spacing: -0.01em; word-spacing: 0.06em; text-transform: uppercase">All coffee</h1>
+<label class="sp-search" style="position: relative; display: block">
+<span style="display: block; margin-bottom: 6px; font-size: 15px; font-weight: 600">Search coffee</span>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#132034" stroke-width="2.4" aria-hidden="true" style="position: absolute; left: 14px; bottom: 14px"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg>
+<input class="sp-in" type="search" value="{{ q }}" onInput="{{ setQ }}" placeholder="Name or tasting note" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px 0 44px; border: 1.5px solid #8B8672; border-radius: 4px; background: #FFFFFF; color: #132034; font: 500 16px Archivo, Arial, sans-serif">
+</label>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 12px 0; margin-bottom: 32px; border-top: 1.5px solid #132034; border-bottom: 1px solid #E8DEBD">
+<div aria-live="polite" style="font-weight: 700">{{ countLabel }}</div>
+<div class="sp-sort" style="display: flex; align-items: center; justify-content: flex-end; gap: 12px">
+<button class="sp-open" type="button" onClick="{{ openF }}" style="align-items: center; gap: 8px; height: 44px; padding: 0 16px; border: 1.5px solid #132034; border-radius: 4px; background: transparent; color: #132034; font: 700 15px Archivo, Arial, sans-serif; cursor: pointer">{{ filterLabel }}</button>
+<label style="display: flex; align-items: center; gap: 10px; font-weight: 600"><span style="white-space: nowrap">Sort</span>
+<select value="{{ sort }}" onChange="{{ setSort }}" style="height: 44px; max-width: 190px; padding: 0 10px; border: 1.5px solid #8B8672; border-radius: 4px; background: #FFFFFF; color: #132034; font: 500 15px Archivo, Arial, sans-serif"><option value="featured">Featured</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="name">Name, A to Z</option></select>
+</label>
+</div>
+</div>
+<div class="sp-body">
+<aside class="{{ sideCls }}" aria-label="Filters">
+<div class="sp-panel">
+<div style="display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin-bottom: 8px">
+<h2 style="margin: 0; font-size: 30px; font-weight: 900; font-stretch: 62%; line-height: 1; word-spacing: 0.08em; text-transform: uppercase">Filter</h2>
+<button class="sp-x" type="button" aria-label="Close filters" onClick="{{ closeF }}" style="align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -10px; border: 0; background: none; color: #132034; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"></path></svg></button>
+</div>
+<fieldset style="margin: 0; padding: 16px 0; border: 0; border-top: 1px solid #DCD2B0">
+<legend style="float: left; width: 100%; padding: 0; margin-bottom: 4px; font-weight: 800">Origin</legend>
+<sc-for list="{{ origins }}" as="o" hint-placeholder-count="5">
+<label style="clear: both; display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer"><input type="checkbox" checked="{{ o.on }}" onChange="{{ o.toggle }}" style="flex: none; width: 20px; height: 20px; margin: 0; accent-color: #132034"><span style="flex: 1">{{ o.id }}</span><span style="color: #5A6272">{{ o.n }}</span></label>
+</sc-for>
+</fieldset>
+<fieldset style="margin: 0; padding: 16px 0; border: 0; border-top: 1px solid #DCD2B0">
+<legend style="float: left; width: 100%; padding: 0; margin-bottom: 4px; font-weight: 800">Roast level</legend>
+<sc-for list="{{ roasts }}" as="o" hint-placeholder-count="3">
+<label style="clear: both; display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer"><input type="checkbox" checked="{{ o.on }}" onChange="{{ o.toggle }}" style="flex: none; width: 20px; height: 20px; margin: 0; accent-color: #132034"><span aria-hidden="true" style="width: 12px; height: 12px; box-sizing: border-box; border: 1.5px solid #132034; background: {{ o.sw }}"></span><span style="flex: 1">{{ o.id }}</span><span style="color: #5A6272">{{ o.n }}</span></label>
+</sc-for>
+</fieldset>
+<fieldset style="margin: 0; padding: 16px 0; border: 0; border-top: 1px solid #DCD2B0">
+<legend style="float: left; width: 100%; padding: 0; margin-bottom: 4px; font-weight: 800">Price range, 250 g</legend>
+<sc-for list="{{ prices }}" as="o" hint-placeholder-count="4">
+<label style="clear: both; display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer"><input type="radio" name="price" checked="{{ o.on }}" onChange="{{ o.pick }}" style="flex: none; width: 20px; height: 20px; margin: 0; accent-color: #132034"><span>{{ o.label }}</span></label>
+</sc-for>
+</fieldset>
+<button class="sp-clear" type="button" onClick="{{ clear }}" style="width: 100%; height: 48px; border: 1.5px solid #132034; border-radius: 4px; background: transparent; color: #132034; font: 700 15px Archivo, Arial, sans-serif; cursor: pointer">Clear all filters</button>
+<div class="sp-done" style="position: sticky; bottom: 0; padding: 12px 0 16px; background: #FFF6DB"><button type="button" onClick="{{ closeF }}" style="width: 100%; height: 52px; border: 0; border-radius: 4px; background: #F9A21B; color: #132034; font: 700 16px Archivo, Arial, sans-serif; cursor: pointer">Show {{ countLabel }}</button></div>
+</div>
+</aside>
+<div>
+<sc-if value="{{ hasChips }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px">
+<sc-for list="{{ chips }}" as="c" hint-placeholder-count="2">
+<button class="sp-chip" type="button" aria-label="{{ c.aria }}" onClick="{{ c.off }}" style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; border: 1.5px solid #132034; border-radius: 4px; background: #FFFFFF; color: #132034; font: 600 15px Archivo, Arial, sans-serif; cursor: pointer">{{ c.label }}<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m1 1 10 10M11 1 1 11"></path></svg></button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ none }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 56px 0">
+<h2 style="margin: 0; font-size: 48px; font-weight: 900; font-stretch: 62%; line-height: 0.9; word-spacing: 0.08em; text-transform: uppercase">No coffee matches</h2>
+<p style="margin: 0; max-width: 44ch">Try a different origin or a wider price range, or clear the filters to see everything again.</p>
+<button type="button" onClick="{{ clear }}" style="height: 52px; padding: 0 24px; border: 0; border-radius: 4px; background: #F9A21B; color: #132034; font: 700 16px Archivo, Arial, sans-serif; cursor: pointer">Clear all filters</button>
+</div>
+</sc-if>
+<div class="sp-grid">
+<sc-for list="{{ items }}" as="p" hint-placeholder-count="9">
+<dc-import name="ProductCard" p="{{ p }}" href="{{ productHref }}" on-add="{{ add }}" hint-size="100%,590px"></dc-import>
+</sc-for>
+</div>
+</div>
+</div>
+</main>
+<dc-import name="SiteFooter" sfx="{{ sfx }}" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"filterOpen":{"editor":"boolean","default":false},"sfx":{"editor":null},"$preview":{"width":1440,"height":2700}}'>
+class Component extends DCLogic {
+state = { q: '', sort: 'featured', origin: [], roast: [], price: 'any', open: null, extra: 0 };
+renderVals() {
+const S = this.state, set = (o) => this.setState(o);
+const s = this.props.sfx ?? '';
+const P = (name, og, region, roast, n, notes, img) => ({ name, og, origin: og + ', ' + region, roast, n, price: 'Rp ' + n.toLocaleString('id-ID'), notes, img });
+const all = [
+P('Gayo Natural', 'Gayo', 'Aceh', 'Light', 118000, 'strawberry cacao nib brown sugar', '/images/pack-gayo-natural.webp'),
+P('Toraja Sapan', 'Toraja', 'South Sulawesi', 'Medium', 112000, 'clove stone fruit dark chocolate', '/images/pack-toraja-sapan.webp'),
+P('Mandailing Grade 1', 'Mandailing', 'North Sumatra', 'Dark', 95000, 'dark chocolate cedar tobacco', '/images/pack-mandailing-g1.webp'),
+P('Flores Bajawa', 'Flores', 'East Nusa Tenggara', 'Medium', 102000, 'hazelnut cocoa orange blossom', '/images/pack-flores-bajawa.webp'),
+P('Kintamani Honey', 'Kintamani', 'Bali', 'Light', 109000, 'mandarin honey jasmine', '/images/pack-kintamani-honey.webp'),
+P('Toraja Kalosi', 'Toraja', 'South Sulawesi', 'Dark', 105000, 'black cherry spice molasses', '/images/pack-toraja-kalosi.webp'),
+P('Gayo Washed', 'Gayo', 'Aceh', 'Medium', 98000, 'caramel lime black tea', '/images/pack-gayo-washed.webp'),
+P('Kintamani Natural', 'Kintamani', 'Bali', 'Medium', 115000, 'blackberry mandarin cocoa', '/images/pack-kintamani-natural.webp'),
+P('Flores Manggarai', 'Flores', 'East Nusa Tenggara', 'Dark', 99000, 'walnut dark chocolate raisin', '/images/pack-flores-manggarai.webp')
+];
+const bands = { any: ['Any price', 0, 1e9], a: ['Under Rp 100.000', 0, 99999], b: ['Rp 100.000 to 110.000', 100000, 110000], c: ['Over Rp 110.000', 110001, 1e9] };
+const flip = (k, id) => set({ [k]: S[k].includes(id) ? S[k].filter((x) => x !== id) : [...S[k], id] });
+const q = S.q.trim().toLowerCase();
+const [, lo, hi] = bands[S.price];
+let items = all.filter((p) => (!S.origin.length || S.origin.includes(p.og)) && (!S.roast.length || S.roast.includes(p.roast)) && p.n >= lo && p.n <= hi && (!q || (p.name + ' ' + p.origin + ' ' + p.notes).toLowerCase().includes(q)));
+if (S.sort === 'low') items = [...items].sort((a, b) => a.n - b.n);
+if (S.sort === 'high') items = [...items].sort((a, b) => b.n - a.n);
+if (S.sort === 'name') items = [...items].sort((a, b) => a.name.localeCompare(b.name));
+const chips = [
+...S.origin.map((x) => ({ label: x, off: () => flip('origin', x) })),
+...S.roast.map((x) => ({ label: x + ' roast', off: () => flip('roast', x) })),
+...(S.price !== 'any' ? [{ label: bands[S.price][0], off: () => set({ price: 'any' }) }] : [])
+].map((c) => ({ ...c, aria: 'Remove filter: ' + c.label }));
+const open = S.open ?? (this.props.filterOpen === true);
+return {
+sfx: s, productHref: 'Product' + s + '.dc.html',
+q: S.q, setQ: (e) => set({ q: e.target.value }),
+sort: S.sort, setSort: (e) => set({ sort: e.target.value }),
+origins: ['Gayo', 'Toraja', 'Kintamani', 'Flores', 'Mandailing'].map((id) => ({ id, on: S.origin.includes(id), n: all.filter((p) => p.og === id).length, toggle: () => flip('origin', id) })),
+roasts: [['Light', '#FFF6DB'], ['Medium', '#F9A21B'], ['Dark', '#132034']].map(([id, sw]) => ({ id, sw, on: S.roast.includes(id), n: all.filter((p) => p.roast === id).length, toggle: () => flip('roast', id) })),
+prices: Object.keys(bands).map((id) => ({ label: bands[id][0], on: S.price === id, pick: () => set({ price: id }) })),
+items, none: !items.length, countLabel: items.length + (items.length === 1 ? ' coffee' : ' coffees'),
+chips, hasChips: chips.length > 0, filterLabel: chips.length ? 'Filter (' + chips.length + ')' : 'Filter',
+clear: () => set({ q: '', origin: [], roast: [], price: 'any' }),
+sideCls: open ? 'sp-side is-open' : 'sp-side',
+openF: () => set({ open: true }), closeF: () => set({ open: false }),
+count: 3 + S.extra, add: () => set({ extra: S.extra + 1 })
+};
+}
+}
+</script>
+</body>
+</html>

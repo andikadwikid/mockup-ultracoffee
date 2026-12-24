@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ULTRA COFFEE — Track your order</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+<style>
+body{margin:0}
+.tr-w{max-width:1440px;margin:0 auto;padding:56px 40px 120px;box-sizing:border-box}
+.tr-h1{font-size:136px}
+.tr-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:16px;align-items:end}
+.tr-in{width:100%;height:56px;box-sizing:border-box;padding:0 14px;border:1.5px solid #8B8672;border-radius:4px;background:#FFFFFF;color:#132034;font:500 17px Archivo,Arial,sans-serif}
+.tr-res{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:80px;align-items:start}
+.tr-copy:hover,.tr-go:hover{background:#132034!important;color:#FFF6DB!important}
+.tr-in:focus-visible,.tr-root button:focus-visible{outline:3px solid #132034;outline-offset:2px}
+@container (max-width:1000px){.tr-h1{font-size:104px}.tr-res{grid-template-columns:minmax(0,1fr);gap:48px}}
+@container (max-width:700px){.tr-w{padding:32px 20px 72px}.tr-h1{font-size:84px}.tr-form{grid-template-columns:minmax(0,1fr)}}
+</style>
+</helmet>
+<div class="tr-root" style="container-type: inline-size; background: #FFF6DB; color: #132034; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.5">
+<dc-import name="SiteHeader" active="none" count="{{ zero }}" sfx="{{ sfx }}" hint-size="100%,73px"></dc-import>
+<main class="tr-w">
+<h1 class="tr-h1" style="margin: 0 0 32px -0.03em; font-weight: 900; font-stretch: 62%; line-height: 0.84; letter-spacing: -0.01em; word-spacing: 0.06em; text-transform: uppercase">Track your order</h1>
+<form class="tr-form" onSubmit="{{ find }}" style="margin-bottom: 20px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">Order number<input class="tr-in" type="text" value="{{ no }}" onInput="{{ setNo }}" placeholder="UC-261224-0187"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600">WhatsApp number or email<input class="tr-in" type="text" value="{{ id }}" onInput="{{ setId }}" placeholder="The one you used at checkout"></label>
+<button class="tr-go" type="submit" style="height: 56px; padding: 0 32px; border: 0; border-radius: 4px; background: #F9A21B; color: #132034; font: 800 17px Archivo, Arial, sans-serif; cursor: pointer">Track Order</button>
+</form>
+<div aria-live="polite">
+<sc-if value="{{ miss }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 32px 0 80px">
+<h2 style="margin: 0 0 8px; font-size: 48px; font-weight: 900; font-stretch: 62%; line-height: 0.9; word-spacing: 0.08em; text-transform: uppercase">No order found</h2>
+<p style="margin: 0; max-width: 54ch">The order number and contact don’t match. Check the number in your confirmation message, and use the same WhatsApp number or email you gave at checkout.</p>
+</div>
+</sc-if>
+<sc-if value="{{ hit }}" hint-placeholder-val="{{ true }}">
+<div class="tr-res" style="padding-top: 44px; border-top: 1.5px solid #132034">
+<section>
+<h2 style="margin: 0 0 36px; font-size: 72px; font-weight: 900; font-stretch: 62%; line-height: 0.88; word-spacing: 0.06em; text-transform: uppercase">On its way to you</h2>
+<ol style="margin: 0; padding: 0; list-style: none">
+<sc-for list="{{ steps }}" as="x" hint-placeholder-count="5">
+<li aria-current="{{ x.cur }}" style="display: flex; gap: 24px">
+<div style="flex: none; display: flex; flex-direction: column; align-items: center; width: 32px">
+<span aria-hidden="true" style="display: flex; align-items: center; justify-content: center; flex: none; width: 32px; height: 32px; box-sizing: border-box; border: 2px solid {{ x.edge }}; border-radius: 50%; background: {{ x.fill }}"><sc-if value="{{ x.tick }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#FFF6DB" stroke-width="2.6"><path d="m3 8.5 3.4 3.4L13 5"></path></svg></sc-if></span>
+<sc-if value="{{ x.more }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="flex: 1; width: 3px; min-height: 44px; background: {{ x.line }}"></span></sc-if>
+</div>
+<div style="padding-bottom: 32px"><h3 style="margin: 0; font-size: 21px; font-weight: 800; line-height: 32px">{{ x.t }}</h3><p style="margin: 0; color: #4A5466">{{ x.d }}</p></div>
+</li>
+</sc-for>
+</ol>
+</section>
+<section style="padding: 36px; border-radius: 4px; background: #FFFFFF">
+<h2 style="margin: 0 0 20px; font-size: 40px; font-weight: 900; font-stretch: 62%; line-height: 0.9; word-spacing: 0.08em; text-transform: uppercase">UC-261224-0187</h2>
+<dl style="margin: 0">
+<div style="display: flex; justify-content: space-between; gap: 20px; padding: 14px 0; border-top: 1px solid #E4DFD2"><dt style="color: #4A5466">Payment status</dt><dd style="margin: 0; font-weight: 700; text-align: right">Paid with QRIS</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 20px; padding: 14px 0; border-top: 1px solid #E4DFD2"><dt style="color: #4A5466">Shipping status</dt><dd style="margin: 0; font-weight: 700; text-align: right">In transit</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 20px; padding: 14px 0; border-top: 1px solid #E4DFD2"><dt style="color: #4A5466">Courier</dt><dd style="margin: 0; font-weight: 700; text-align: right">JNE REG</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 20px; padding: 14px 0; border-top: 1px solid #E4DFD2"><dt style="color: #4A5466">Estimated arrival</dt><dd style="margin: 0; font-weight: 700; text-align: right">27 to 28 December</dd></div>
+<div style="display: flex; justify-content: space-between; gap: 20px; padding: 14px 0; border-top: 1px solid #E4DFD2"><dt style="color: #4A5466">Total paid</dt><dd style="margin: 0; font-weight: 700; text-align: right">Rp 443.000</dd></div>
+</dl>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 12px; padding: 20px; border-radius: 4px; background: #F5F2E9">
+<div><div style="font-size: 15px; color: #4A5466">Tracking number</div><div style="font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums">JNE0000261224187</div></div>
+<button class="tr-copy" type="button" onClick="{{ copy }}" style="min-width: 96px; height: 48px; padding: 0 18px; border: 1.5px solid #132034; border-radius: 4px; background: transparent; color: #132034; font: 700 15px Archivo, Arial, sans-serif; cursor: pointer">{{ copyLabel }}</button>
+</div>
+</section>
+</div>
+</sc-if>
+</div>
+</main>
+<dc-import name="SiteFooter" sfx="{{ sfx }}" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"sfx":{"editor":null},"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+state = { no: 'UC-261224-0187', id: 'rani@example.com', hit: true, copied: false };
+componentWillUnmount() { clearTimeout(this.t); }
+renderVals() {
+const S = this.state, s = this.props.sfx ?? '';
+const now = 3;
+const rows = [
+['Order Placed', '24 December 2026, 15:42'],
+['Payment Confirmed', '24 December 2026, 15:51'],
+['Processing', 'Roasted and packed on 25 December 2026'],
+['Shipped', 'Handed to JNE on 26 December 2026, 10:20'],
+['Delivered', 'Expected 27 to 28 December']
+];
+return {
+sfx: s, zero: 0, no: S.no, id: S.id, hit: S.hit, miss: !S.hit,
+setNo: (e) => this.setState({ no: e.target.value }), setId: (e) => this.setState({ id: e.target.value }),
+find: (e) => {
+e.preventDefault();
+const id = S.id.trim().toLowerCase(), d = id.replace(/\D/g, '');
+this.setState({ hit: S.no.trim().toUpperCase() === 'UC-261224-0187' && (id === 'rani@example.com' || d === '081200000187') });
+},
+steps: rows.map((r, i) => ({ t: r[0], d: r[1], cur: i === now ? 'step' : 'false', tick: i < now, more: i < rows.length - 1, edge: '#132034', fill: i < now ? '#132034' : i === now ? '#F9A21B' : 'transparent', line: i < now ? '#132034' : '#DCD2B0' })),
+copyLabel: S.copied ? 'Copied' : 'Copy',
+copy: () => {
+try { const r = navigator.clipboard.writeText('JNE0000261224187'); if (r && r.catch) r.catch(() => {}); } catch (e) {}
+this.setState({ copied: true }); clearTimeout(this.t); this.t = setTimeout(() => this.setState({ copied: false }), 2000);
+}
+};
+}
+}
+</script>
+</body>
+</html>

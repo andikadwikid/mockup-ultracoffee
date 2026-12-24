@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Product card</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+<style>
+body{margin:0}
+.pc-img{transition:transform .25s ease}
+.pc-root:hover .pc-img{transform:scale(1.04)}
+.pc-name{font-size:28px}
+.pc-add:hover{background:#F9A21B!important;border-color:#F9A21B!important;color:#132034!important}
+.pc-root a:focus-visible,.pc-root button:focus-visible{outline:3px solid #132034;outline-offset:2px}
+@container (max-width:230px){.pc-name{font-size:23px}}
+@media (prefers-reduced-motion:reduce){.pc-img{transition:none}}
+</style>
+</helmet>
+<article class="pc-root" style="container-type: inline-size; height: 100%; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; color: #132034">
+<div style="display: flex; flex-direction: column; gap: 16px; height: 100%">
+<a href="{{ href }}" aria-label="{{ p.name }}" style="display: block; aspect-ratio: 4 / 5; background: #FFFFFF; border-radius: 4px; overflow: hidden">
+<sc-if value="{{ p.img }}" hint-placeholder-val="{{ true }}"><img class="pc-img" src="{{ p.img }}" alt="{{ alt }}" style="display: block; width: 100%; height: 100%; object-fit: contain"></sc-if>
+</a>
+<div style="display: flex; flex-direction: column; gap: 6px; flex: 1">
+<h3 class="pc-name" style="margin: 0; font-weight: 900; font-stretch: 62%; line-height: 0.95; word-spacing: 0.06em; text-transform: uppercase"><a href="{{ href }}" style="color: #132034; text-decoration: none">{{ p.name }}</a></h3>
+<div style="font-size: 15px; line-height: 1.4; color: #4A5466">{{ p.origin }}</div>
+<div style="display: flex; align-items: center; gap: 8px; font-size: 15px; line-height: 1.4; color: #4A5466"><span aria-hidden="true" style="flex: none; width: 12px; height: 12px; box-sizing: border-box; border: 1.5px solid #132034; background: {{ swatch }}"></span><span>{{ roastLabel }}</span></div>
+</div>
+<div style="font-size: 19px; font-weight: 800">{{ p.price }}</div>
+<button class="pc-add" type="button" onClick="{{ add }}" aria-live="polite" style="height: 48px; border: 1.5px solid #132034; border-radius: 4px; background: {{ btnBg }}; color: {{ btnInk }}; font: 700 15px Archivo, Arial, sans-serif; cursor: pointer">{{ btn }}</button>
+</div>
+</article>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"p":{"editor":null},"href":{"editor":null},"onAdd":{"editor":null},"$preview":{"width":320,"height":590}}'>
+class Component extends DCLogic {
+state = { added: false };
+componentWillUnmount() { clearTimeout(this.t); }
+renderVals() {
+const p = this.props.p ?? { name: 'Gayo Natural', origin: 'Gayo, Aceh', roast: 'Light', price: 'Rp 118.000', img: '/images/pack-gayo-natural.webp' };
+const added = this.state.added;
+return {
+p, href: this.props.href ?? 'Product.dc.html',
+roastLabel: p.roast + ' roast', alt: 'Bag of ' + p.name + ' coffee beans',
+swatch: { Light: '#FFF6DB', Medium: '#F9A21B', Dark: '#132034' }[p.roast],
+btn: added ? 'Added' : 'Add to Cart',
+btnBg: added ? '#132034' : 'transparent', btnInk: added ? '#FFF6DB' : '#132034',
+add: () => {
+if (this.props.onAdd) this.props.onAdd(p);
+this.setState({ added: true });
+clearTimeout(this.t);
+this.t = setTimeout(() => this.setState({ added: false }), 1500);
+}
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin navigation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+<style>
+body{margin:0}
+.an-in{display:flex;flex-direction:column;gap:40px;padding:28px 20px;height:100%;box-sizing:border-box}
+.an-list{display:flex;flex-direction:column;gap:4px}
+.an-foot{margin-top:auto}
+.an-a:hover{background:#24334B!important;color:#FFF6DB!important}
+.an-root a:focus-visible{outline:3px solid #F9A21B;outline-offset:2px}
+@container (min-width:400px){.an-in{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 20px;padding:12px 24px}.an-list{flex-direction:row;flex-wrap:wrap}.an-foot{margin:0 0 0 auto}}
+</style>
+</helmet>
+<div class="an-root" style="container-type: inline-size; height: 100%; background: #132034; color: #FFF6DB; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif">
+<div class="an-in">
+<a href="AdminOverview.dc.html" aria-label="ULTRA COFFEE admin" style="padding: 8px 12px; color: #FFF6DB; font-size: 25px; font-weight: 900; font-stretch: 75%; line-height: 1; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap">ULTRA COFFEE</a>
+<nav class="an-list" aria-label="Admin">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="5">
+<a class="an-a" href="{{ n.href }}" aria-current="{{ n.cur }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 4px; background: {{ n.bg }}; color: {{ n.ink }}; font-size: 16px; font-weight: 700; text-decoration: none">{{ n.label }}<sc-if value="{{ n.n }}" hint-placeholder-val="{{ true }}"><span style="font-weight: 800">{{ n.n }}</span></sc-if></a>
+</sc-for>
+</nav>
+<a class="an-a an-foot" href="Main.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; color: #C9CDD2; font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap">View store</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["overview","products","stock","orders","settings"],"default":"overview"},"$preview":{"width":232,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+const a = this.props.active ?? 'overview';
+const mk = (id, label, href, n) => ({ label, href, n, cur: a === id ? 'page' : 'false', bg: a === id ? '#F9A21B' : 'transparent', ink: a === id ? '#132034' : '#FFF6DB' });
+return { nav: [mk('overview', 'Overview', 'AdminOverview.dc.html', ''), mk('products', 'Products', 'AdminProducts.dc.html', ''), mk('stock', 'Stock', 'AdminStock.dc.html', '4'), mk('orders', 'Orders', 'AdminOrders.dc.html', '8'), mk('settings', 'Settings', 'AdminSettings.dc.html', '')] };
+}
+}
+</script>
+</body>
+</html>

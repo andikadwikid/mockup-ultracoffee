@@ -1,3 +1,5 @@
+Aturan proyek ada di design/RULES.md. Baca dulu sebelum mengubah tampilan.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
