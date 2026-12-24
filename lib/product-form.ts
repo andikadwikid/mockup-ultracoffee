@@ -1,5 +1,5 @@
+import { brewingByRoast } from "@/lib/brewing";
 import { variantIdOf, weightOptions } from "@/lib/catalog";
-import { brewingByRoast } from "@/lib/data/brewing";
 import { formatWeight, parseWeight } from "@/lib/format";
 import {
   GRINDS,

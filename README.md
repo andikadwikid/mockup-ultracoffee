@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ULTRA COFFEE
 
-## Getting Started
+Halaman toko dan dashboard admin ULTRA COFFEE dengan Next.js 16, TypeScript, dan Tailwind CSS 4. Semua data masih dummy: belum ada database, login, DOKU, maupun Biteship.
 
-First, run the development server:
+## Menjalankan
+
+Butuh Node.js 20.9 atau lebih baru.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Toko: http://localhost:3000
+- Admin: http://localhost:3000/admin
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Untuk versi produksi: `npm run build`, lalu `npm start`. Untuk memeriksa kode: `npm run lint`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Mencoba alurnya
 
-## Learn More
+1. Tambah kopi ke keranjang, checkout, lalu tekan "I've paid, show my order" di halaman pembayaran.
+2. Buka `/admin/stock`. Stok varian itu sudah berkurang dan pesanannya tercatat di riwayat.
+3. Buka pesanan itu di `/admin/orders`, simpan nomor resi, lalu tandai sebagai terkirim. Halaman pelacakan ikut berubah.
 
-To learn more about Next.js, take a look at the following resources:
+Contoh pesanan untuk `/track`:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Nomor | Kontak | Status |
+|---|---|---|
+| `UC-261224-0187` | `rani@example.com` | Processing |
+| `UC-261224-0183` | `made@example.com` | Shipped |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Mulai dari awal lagi: hapus `ultra-coffee-cart` dan `ultra-coffee-orders` dari localStorage di DevTools.
 
-## Deploy on Vercel
+## Struktur
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+app/(shop)/        halaman customer
+app/admin/         halaman admin
+components/ui/     tombol, field, dialog, dan komponen dasar lain
+components/shop/   komponen toko
+components/admin/  komponen admin, termasuk AdminProvider
+lib/types.ts       semua tipe data
+lib/data/          data dummy
+lib/services/      satu-satunya pintu untuk membaca data
+lib/stores/        keranjang dan pesanan di localStorage
+lib/inventory.ts   hitungan stok
+design/            desain acuan dan aturan proyek (RULES.md)
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Menyambungkan backend nanti
+
+1. **Membaca data:** ganti isi fungsi di `lib/services`. Nama dan hasil fungsinya tetap, jadi halaman tidak perlu diubah.
+2. **Pesanan baru:** ganti `lib/stores/placed-orders.ts`. Harga, ongkir, dan stok harus dihitung ulang di server, jangan percaya angka dari browser.
+3. **Perubahan di admin:** ganti isi fungsi di `components/admin/admin-provider.tsx`.
+4. **Pembayaran:** `confirmPayment` di `components/shop/payment-view.tsx` diganti notifikasi dari DOKU.
+5. **Ongkir:** `lib/shipping.ts` dan `lib/data/regions.ts` diganti data Biteship.
+
+## Batasan saat ini
+
+- **`/admin` belum punya login.** Jangan dipublikasikan sebelum ada autentikasi.
+- Perubahan di admin hanya tersimpan di memori dan kembali ke awal saat halaman dimuat ulang, kecuali pada pesanan yang dibuat di browser yang sama. Perubahan itu juga belum terlihat di toko.
+- Toko belum menolak pembelian yang melebihi stok.
+- Tidak ada pesan WhatsApp atau email yang benar-benar terkirim. Kode QR dan nomor virtual account hanya contoh.
+- Logo masih berupa teks "ULTRA COFFEE". Tempatnya: `site-header.tsx`, `site-footer.tsx`, `admin-nav.tsx`, dan `app/icon.svg`.
+- Kontak, alamat, harga, dan foto kemasan adalah contoh.

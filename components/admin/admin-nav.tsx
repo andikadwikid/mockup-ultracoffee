@@ -28,12 +28,12 @@ export function AdminNav({ pathname }: { pathname: string | null }) {
   ];
 
   return (
-    <div className="on-dark bg-navy text-cream">
+    <header className="on-dark bg-navy text-cream">
       <div className="flex flex-wrap items-center gap-x-5 gap-y-1 px-5 py-3 md:px-6 xl:sticky xl:top-0 xl:h-dvh xl:flex-col xl:flex-nowrap xl:items-stretch xl:gap-10 xl:overflow-y-auto xl:py-7">
         <Link href="/admin" aria-label="ULTRA COFFEE admin" className="wordmark px-3 py-2 text-[25px]">
           ULTRA COFFEE
         </Link>
-        <nav aria-label="Admin" className="flex flex-wrap gap-1 max-md:order-last xl:flex-col">
+        <nav aria-label="Admin" className="flex flex-wrap gap-1 max-lg:order-last max-lg:basis-full xl:flex-col">
           {links.map(({ label, href, count, countLabel }) => {
             const isCurrent = href === "/admin" ? pathname === href : !!pathname?.startsWith(href);
             return (
@@ -59,6 +59,6 @@ export function AdminNav({ pathname }: { pathname: string | null }) {
           View store
         </Link>
       </div>
-    </div>
+    </header>
   );
 }

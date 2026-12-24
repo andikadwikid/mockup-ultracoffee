@@ -9,6 +9,10 @@ import type { BrewRecipe } from "@/lib/types";
 
 const sectionTitle = "headline text-[52px] lg:text-[72px]";
 
+// Every product is built ahead of time, so this page opens fast without a
+// loading placeholder.
+export const instant = false;
+
 export async function generateStaticParams() {
   return (await getProducts()).map(({ slug }) => ({ slug }));
 }

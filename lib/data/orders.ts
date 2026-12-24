@@ -43,8 +43,8 @@ const paymentMethods = ["QRIS", "BCA virtual account", "QRIS", "Mandiri virtual 
 
 const addresses: Omit<Address, "street">[] = Object.entries(regions).flatMap(
   ([province, cities]) =>
-    Object.entries(cities).flatMap(([city, districts]) =>
-      districts.map((district, i) => ({ province, city, district, postalCode: String(12130 + i * 40 + city.length * 100) })),
+    Object.entries(cities).flatMap(([city, districts], c) =>
+      districts.map((district, i) => ({ province, city, district, postalCode: String(12130 + c * 1000 + i * 40) })),
     ),
 );
 

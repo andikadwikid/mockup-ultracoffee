@@ -41,7 +41,7 @@ Folder `design/` adalah acuan visual. Bangun ulang sebagai halaman Next.js yang 
 
 - Radius selalu 4px. Tanpa shadow dan tanpa gradient.
 - Jangan pakai teks orange di atas cream atau putih, karena kontrasnya kurang.
-- Font hanya Archivo, lewat `next/font/google` dengan `axes: ["wdth"]`.
+- Font hanya Archivo. Filenya ada di `app/fonts` dan dipasang lewat `next/font/local`.
 - Judul besar: weight 900, `font-stretch: 62%`, huruf kapital, `word-spacing: 0.06em` sampai `0.08em`, line-height 0.84 sampai 0.95.
 - Warna kemasan dan kotak kecil menandai roast: Light cream, Medium orange, Dark navy.
 
@@ -81,20 +81,20 @@ lib/services/*.ts     getProducts(), getProduct(slug), getOrders(), ...
 lib/format.ts         formatRupiah(), formatDate()
 ```
 
-- Komponen dan halaman mengambil data hanya lewat `lib/services`, tidak pernah mengimpor `lib/data` langsung. Semua fungsinya `async`, supaya nanti cukup isi fungsinya yang diganti ke API.
+- Komponen dan halaman mengambil data hanya lewat `lib/services`, tidak mengimpor `lib/data` langsung. Pengecualiannya daftar wilayah (`regions.ts`) dan contoh QR (`sample-qr.ts`), yang nanti diganti data Biteship dan DOKU. Semua fungsinya `async`, supaya nanti cukup isi fungsinya yang diganti ke API.
 - Harga disimpan sebagai angka bulat rupiah, bukan teks.
-- Varian punya `weightGrams`, `parcelGrams`, `price`, `stockOnShelf`, `stockReserved`, dan `grind` opsional. `grind` kosong berarti semua gilingan berbagi stok yang sama. Stok yang bisa dijual adalah `stockOnShelf - stockReserved`.
+- Varian punya `weightGrams`, `parcelGrams`, `price`, `stockOnShelf`, dan `grind` opsional. `grind` kosong berarti semua gilingan berbagi stok yang sama. Stok yang bisa dijual tidak disimpan, tetapi dihitung di `lib/inventory.ts`: `stockOnShelf` dikurangi kantong di pesanan yang belum dikirim.
 - Angka yang sama di beberapa halaman (stok rendah, jumlah pesanan) dihitung dari data, bukan diketik ulang.
 
 ## State di browser
 
-- Keranjang disimpan di Context dan `localStorage`, dan dipakai bersama oleh header, cart, dan checkout.
+- Keranjang dan pesanan yang dibuat di browser disimpan di `localStorage` lewat `lib/stores`. Pesanan itu dibaca oleh halaman payment, tracking, dan admin.
 - Perubahan di admin cukup di state memori dan boleh kembali ke awal saat halaman dimuat ulang.
 - Tanggal dummy dibuat tetap. Baca `localStorage` dan jalankan countdown setelah komponen tampil di browser, supaya tidak muncul hydration error.
 
 ## Selesai artinya
 
 - `npm run lint` dan `npm run build` lolos tanpa error.
-- Tidak ada scroll horizontal di lebar 390, 834, dan 1440 px. Tabel admin boleh scroll di dalam kotaknya.
+- Tidak ada scroll horizontal di lebar 390, 834, 1024, dan 1440 px. Tabel admin boleh scroll di dalam kotaknya.
 - Semua kontrol bisa dipakai lewat keyboard dan fokusnya terlihat. Input punya label.
 - Keadaan kosong, error, dan sukses dari desain ikut dibuat.

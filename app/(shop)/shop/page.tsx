@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Catalog } from "@/components/shop/catalog";
+import { LoadingPreview } from "@/components/ui/loading-preview";
 import { getProducts } from "@/lib/services/products";
 import { ORIGIN_NAMES } from "@/lib/types";
 
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
   const products = await getProducts();
   return (
-    <Suspense fallback={<Catalog products={products} />}>
+    <Suspense fallback={<LoadingPreview><Catalog products={products} /></LoadingPreview>}>
       <CatalogFromUrl searchParams={searchParams} products={products} />
     </Suspense>
   );

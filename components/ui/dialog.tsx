@@ -4,7 +4,8 @@ import { useEffect, useRef, type ReactNode } from "react";
 
 /**
  * Built on the native <dialog>, so Escape closes it, Tab stays inside, and
- * focus goes back to the button that opened it.
+ * focus goes back to the button that opened it. Mark the safest button with
+ * data-autofocus, or the browser focuses the first one.
  */
 export function Dialog({
   isOpen,
@@ -23,6 +24,7 @@ export function Dialog({
     const dialog = ref.current;
     if (!dialog || !isOpen) return;
     dialog.showModal();
+    dialog.querySelector<HTMLElement>("[data-autofocus]")?.focus();
     return () => dialog.close();
   }, [isOpen]);
 

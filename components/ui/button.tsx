@@ -25,7 +25,7 @@ interface Look {
 
 export function buttonClass({ variant = "outline", size = "md" }: Look = {}, className?: string) {
   return cx(
-    "inline-flex items-center justify-center rounded-sm text-center transition-colors duration-150",
+    "inline-flex items-center justify-center rounded-sm text-center whitespace-nowrap transition-colors duration-150",
     "disabled:border-transparent disabled:bg-disabled disabled:text-muted",
     variants[variant],
     sizes[size],

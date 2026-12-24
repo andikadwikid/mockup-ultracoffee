@@ -44,6 +44,13 @@ export function withStatus(order: Order, status: OrderStatus, at: string): Order
   return next;
 }
 
+/** "Arrives tomorrow" is only true on the day the parcel leaves. */
+function arrivalAfterShipping(eta: string) {
+  if (eta === "Arrives tomorrow") return "Arrives the day after shipping";
+  if (eta === "Arrives today") return "Arrives the day it ships";
+  return `${eta} after shipping`;
+}
+
 export interface TimelineStep {
   title: string;
   detail: string;
@@ -68,7 +75,7 @@ export function timelineOf(order: Order): TimelineStep[] {
     },
     {
       title: "Delivered",
-      detail: order.deliveredAt ? formatDateTime(order.deliveredAt) : `${order.shipping.eta} after shipping`,
+      detail: order.deliveredAt ? formatDateTime(order.deliveredAt) : arrivalAfterShipping(order.shipping.eta),
     },
   ];
   return steps.map((step, index) => ({

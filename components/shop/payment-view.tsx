@@ -63,7 +63,7 @@ function PendingPayment({ order }: { order: Order }) {
   const [method, setMethod] = useState<Method>("QRIS");
   const [bank, setBank] = useState<Bank>("BCA");
 
-  const deadline = Math.floor(Date.parse(order.payBefore) / 1000);
+  const deadline = Math.ceil(Date.parse(order.payBefore) / 1000);
   const secondsLeft = now === null ? null : Math.max(0, deadline - now);
   const hasExpired = secondsLeft === 0 || order.status === "Cancelled";
 

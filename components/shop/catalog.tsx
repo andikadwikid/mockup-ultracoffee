@@ -96,6 +96,7 @@ export function Catalog({ products, initialOrigin }: { products: Product[]; init
         </FilterDrawer>
 
         <div>
+          <h2 className="sr-only">Results</h2>
           {chips.length > 0 && (
             <ul className="mb-7 flex flex-wrap gap-2">
               {chips.map(({ label, remove }) => (

@@ -11,7 +11,6 @@ import { Button } from "@/components/ui/button";
 import { SelectField, TextAreaField, TextField } from "@/components/ui/field";
 import { Switch } from "@/components/ui/switch";
 import { ToggleButton } from "@/components/ui/toggle-button";
-import { origins } from "@/lib/data/origins";
 import { cx } from "@/lib/cx";
 import { parseAmount } from "@/lib/format";
 import {
@@ -28,7 +27,7 @@ import { focusFirstInvalid } from "@/lib/validation";
 
 export function NewProductView() {
   const router = useRouter();
-  const { products, saveProduct, setNotice } = useAdmin();
+  const { origins, products, saveProduct, setNotice } = useAdmin();
   // The page stays mounted in the background, so a new key empties the form.
   const [formNumber, setFormNumber] = useState(0);
 
@@ -49,7 +48,7 @@ export function NewProductView() {
 export function EditProductView({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params);
   const router = useRouter();
-  const { products, saveProduct, deleteProduct, setNotice } = useAdmin();
+  const { origins, products, saveProduct, deleteProduct, setNotice } = useAdmin();
   const [isLeaving, startLeaving] = useTransition();
   const product = products.find((p) => p.slug === slug);
 
@@ -94,6 +93,7 @@ function ProductEditor({
   onSave: (form: ProductForm) => void;
   onDelete?: () => void;
 }) {
+  const { origins } = useAdmin();
   const container = useRef<HTMLDivElement>(null);
   const [form, setForm] = useState(initialForm);
   const [wasSubmitted, setWasSubmitted] = useState(false);

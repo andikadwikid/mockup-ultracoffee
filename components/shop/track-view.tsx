@@ -8,6 +8,7 @@ import { TextField } from "@/components/ui/field";
 import { cx } from "@/lib/cx";
 import { formatRupiah } from "@/lib/format";
 import { matchesOrder, paymentStatusOf, timelineOf, totalOf } from "@/lib/orders";
+import { useHydrated } from "@/lib/stores/local-store";
 import { cancelExpiredOrders, usePlacedOrders } from "@/lib/stores/placed-orders";
 import type { Order, OrderStatus } from "@/lib/types";
 
@@ -31,8 +32,7 @@ type Search = { status: "idle" } | { status: "missing" } | { status: "found"; or
 
 export function TrackView({ initialNumber }: { initialNumber: string }) {
   const placedOrders = usePlacedOrders();
-  const [number, setNumber] = useState(initialNumber);
-  const [contact, setContact] = useState("");
+  const isHydrated = useHydrated();
   const [search, setSearch] = useState<Search>({ status: "idle" });
   const [isSearching, startSearch] = useTransition();
 
@@ -43,8 +43,12 @@ export function TrackView({ initialNumber }: { initialNumber: string }) {
   const found = search.status === "found" ? (placedHere(search.order.number) ?? search.order) : null;
   const shown = search.status === "idle" ? placedHere(initialNumber) : found;
 
-  function submit(event: FormEvent) {
+  // The fields are uncontrolled, so text typed while the page loads is kept.
+  function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const fields = new FormData(event.currentTarget);
+    const number = String(fields.get("number"));
+    const contact = String(fields.get("contact"));
     startSearch(async () => {
       const order =
         placedOrders.find((o) => matchesOrder(o, number, contact)) ?? (await findOrder(number, contact));
@@ -55,9 +59,9 @@ export function TrackView({ initialNumber }: { initialNumber: string }) {
   return (
     <>
       <form onSubmit={submit} className="mb-5 grid items-end gap-4 md:grid-cols-[1fr_1fr_auto]">
-        <TextField label="Order number" required placeholder="UC-261224-0183" value={number} onChange={(e) => setNumber(e.target.value)} />
-        <TextField label="WhatsApp number or email" required placeholder="The one you used at checkout" value={contact} onChange={(e) => setContact(e.target.value)} />
-        <Button type="submit" variant="primary" disabled={isSearching} className="min-h-12 px-8">
+        <TextField label="Order number" required name="number" placeholder="UC-261224-0183" defaultValue={initialNumber} />
+        <TextField label="WhatsApp number or email" required name="contact" placeholder="The one you used at checkout" />
+        <Button type="submit" variant="primary" disabled={isSearching || !isHydrated} className="min-h-12 px-8">
           {isSearching ? "Searching…" : "Track Order"}
         </Button>
       </form>

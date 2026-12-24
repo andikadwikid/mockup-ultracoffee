@@ -155,7 +155,7 @@ export function ProductsView() {
           >
             Hide Instead
           </Button>
-          <Button autoFocus className="flex-[1_1_6rem]" onClick={() => closeDialog()}>Keep</Button>
+          <Button data-autofocus className="flex-[1_1_6rem]" onClick={() => closeDialog()}>Keep</Button>
         </div>
       </Dialog>
     </>

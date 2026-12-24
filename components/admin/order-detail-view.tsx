@@ -256,6 +256,7 @@ function StatusForm({ order }: { order: Order }) {
   const { changeStatus } = useAdmin();
   const [picked, setPicked] = useState<OrderStatus | null>(null);
   const [message, setMessage] = useState("");
+  const [needsTracking, setNeedsTracking] = useState(false);
   const status = picked ?? order.status;
   const bagCount = countBags(order.lines);
   const bags = pluralize(bagCount, "bag");
@@ -273,7 +274,7 @@ function StatusForm({ order }: { order: Order }) {
     if (status === order.status) {
       setMessage("The order already has this status.");
     } else if (hasLeftShelf(status) && !order.shipping.trackingNumber) {
-      setMessage(`Save a tracking number first, then mark the order as ${status.toLowerCase()}.`);
+      setNeedsTracking(true);
     } else {
       changeStatus(order, status);
       setPicked(null);
@@ -291,11 +292,16 @@ function StatusForm({ order }: { order: Order }) {
           onChange={(e) => {
             setPicked(e.target.value as OrderStatus);
             setMessage("");
+            setNeedsTracking(false);
           }}
         />
         <p className="mt-2.5 mb-3.5 text-[15px] text-muted">{hints[status]}</p>
         <Button type="submit" className="w-full">Update Status</Button>
-        <p role="status" className="mt-3 font-semibold empty:hidden">{message}</p>
+        <p role="status" className="mt-3 font-semibold empty:hidden">
+          {needsTracking && !order.shipping.trackingNumber
+            ? `Save a tracking number first, then mark the order as ${status.toLowerCase()}.`
+            : message}
+        </p>
       </form>
     </SidePanel>
   );

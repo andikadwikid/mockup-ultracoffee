@@ -4,10 +4,11 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 import { applyStatusToShelf, bagsPerVariant, hasLeftShelf, moveBags } from "@/lib/inventory";
 import { withStatus } from "@/lib/orders";
 import { cancelExpiredOrders, updatePlacedOrder, usePlacedOrders } from "@/lib/stores/placed-orders";
-import type { Order, OrderShipping, OrderStatus, Product, StockAdjustment, StoreSettings } from "@/lib/types";
+import type { Order, Origin, OrderShipping, OrderStatus, Product, StockAdjustment, StoreSettings } from "@/lib/types";
 
 /** What the server sends: the starting point for everything in the admin. */
 export interface AdminData {
+  origins: Origin[];
   products: Product[];
   orders: Order[];
   settings: StoreSettings;
@@ -65,6 +66,7 @@ export function AdminProvider({ data, children }: { data: AdminData; children: R
     }
 
     return {
+      origins: data.origins,
       products: moveBags(shelf, shippedBags, -1),
       orders: [...placedOrders, ...dummyOrders],
       settings,
@@ -107,7 +109,7 @@ export function AdminProvider({ data, children }: { data: AdminData; children: R
 
       saveSettings: setSettings,
     };
-  }, [shelf, dummyOrders, placedOrders, settings, adjustments, notice, data.now]);
+  }, [shelf, dummyOrders, placedOrders, settings, adjustments, notice, data.now, data.origins]);
 
   return <AdminContext value={store}>{children}</AdminContext>;
 }

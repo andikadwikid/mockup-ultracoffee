@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { OrdersView } from "@/components/admin/orders-view";
+import { LoadingPreview } from "@/components/ui/loading-preview";
 import { ORDER_STATUSES } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Orders" };
 
 export default function OrdersPage({ searchParams }: PageProps<"/admin/orders">) {
   return (
-    <Suspense fallback={<OrdersView />}>
+    <Suspense fallback={<LoadingPreview><OrdersView /></LoadingPreview>}>
       <OrdersFromUrl searchParams={searchParams} />
     </Suspense>
   );

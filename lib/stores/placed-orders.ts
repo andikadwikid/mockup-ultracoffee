@@ -22,7 +22,8 @@ export function placeOrder(details: {
   lines: CartLine[];
   shipping: OrderShipping;
 }): Order {
-  const now = new Date();
+  // Whole seconds, so the countdown starts at exactly 60:00.
+  const now = new Date(Math.floor(Date.now() / 1000) * 1000);
   const day = toIsoDay(now.toISOString()).slice(2).replaceAll("-", "");
   const sequence = LAST_DUMMY_NUMBER + store.get().length + 1;
   const order: Order = {

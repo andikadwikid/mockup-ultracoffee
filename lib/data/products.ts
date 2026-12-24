@@ -1,5 +1,5 @@
 import { variantIdOf } from "@/lib/catalog";
-import { brewingByRoast } from "@/lib/data/brewing";
+import { brewingByRoast } from "@/lib/brewing";
 import { origins } from "@/lib/data/origins";
 import {
   GRINDS,
