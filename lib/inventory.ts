@@ -24,7 +24,8 @@ export function variantLabel(variant: Pick<Variant, "weightGrams" | "grind">) {
   return `${weight}, ${grind}`;
 }
 
-function bagsPerVariant(orders: Order[]) {
+/** Bags ordered of each variant, added up over the orders. */
+export function bagsPerVariant(orders: Order[]) {
   const bags = new Map<string, number>();
   for (const order of orders) {
     for (const line of order.lines) {
@@ -62,24 +63,29 @@ export function stockLevel(available: number, lowLimit: number): StockLevel {
 export const soldPerVariant = (orders: Order[]) =>
   bagsPerVariant(orders.filter((order) => order.paidAt && order.status !== "Cancelled"));
 
-const hasLeftShelf = (status: OrderStatus) => status === "Shipped" || status === "Delivered";
+export const hasLeftShelf = (status: OrderStatus) => status === "Shipped" || status === "Delivered";
 
-/** Moves bags off the shelf when an order ships, and back if that is undone. */
-export function applyStatusToShelf(
-  products: Product[],
-  order: Order,
-  nextStatus: OrderStatus,
-): Product[] {
-  const direction = Number(hasLeftShelf(order.status)) - Number(hasLeftShelf(nextStatus));
-  if (direction === 0) return products;
-  const bags = bagsPerVariant([order]);
-  return products.map((product) => ({
-    ...product,
-    variants: product.variants.map((variant) => ({
-      ...variant,
-      stockOnShelf: Math.max(0, variant.stockOnShelf + direction * (bags.get(variant.id) ?? 0)),
-    })),
-  }));
+/** Puts bags on the shelf (direction 1) or takes them off (direction -1). */
+export function moveBags(products: Product[], bags: Map<string, number>, direction: 1 | -1): Product[] {
+  if (bags.size === 0) return products;
+  return products.map((product) => {
+    if (!product.variants.some((variant) => bags.has(variant.id))) return product;
+    return {
+      ...product,
+      variants: product.variants.map((variant) => ({
+        ...variant,
+        stockOnShelf: variant.stockOnShelf + direction * (bags.get(variant.id) ?? 0),
+      })),
+    };
+  });
+}
+
+/** Bags leave the shelf when an order ships, and come back if that is undone. */
+export function applyStatusToShelf(products: Product[], order: Order, nextStatus: OrderStatus): Product[] {
+  const wasGone = hasLeftShelf(order.status);
+  const isGone = hasLeftShelf(nextStatus);
+  if (wasGone === isGone) return products;
+  return moveBags(products, bagsPerVariant([order]), isGone ? -1 : 1);
 }
 
 export interface StockChange {

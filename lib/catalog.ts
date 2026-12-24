@@ -9,6 +9,12 @@ export function weightOptions(product: Product) {
   return [...byWeight.values()].sort((a, b) => a.weightGrams - b.weightGrams);
 }
 
+/** For example gayo-natural-250, or mandailing-grade-1-250-french-press. */
+export function variantIdOf(slug: string, weightGrams: number, grind?: Grind) {
+  const id = `${slug}-${weightGrams}`;
+  return grind ? `${id}-${grind.toLowerCase().replaceAll(" ", "-")}` : id;
+}
+
 export function startingPrice(product: Product) {
   return product.variants.length
     ? Math.min(...product.variants.map((variant) => variant.price))

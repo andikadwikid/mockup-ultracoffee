@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { use, useEffect, useRef, useState } from "react";
+import { use, useEffect, useState } from "react";
 import { PageTitle } from "@/components/shop/page-title";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { CopyButton } from "@/components/ui/copy-button";
@@ -11,7 +11,7 @@ import { cx } from "@/lib/cx";
 import { formatDate, formatRupiah, formatTime } from "@/lib/format";
 import { totalOf, withStatus } from "@/lib/orders";
 import { useHydrated, useNowSeconds } from "@/lib/stores/local-store";
-import { updatePlacedOrder, usePlacedOrders } from "@/lib/stores/placed-orders";
+import { cancelExpiredOrders, updatePlacedOrder, usePlacedOrders } from "@/lib/stores/placed-orders";
 import type { Order } from "@/lib/types";
 
 const bankPrefixes = { BCA: "8808", Mandiri: "8950", BNI: "9880", BRI: "1277" };
@@ -67,13 +67,9 @@ function PendingPayment({ order }: { order: Order }) {
   const secondsLeft = now === null ? null : Math.max(0, deadline - now);
   const hasExpired = secondsLeft === 0 || order.status === "Cancelled";
 
-  // Stands in for the payment provider telling us that the time ran out.
-  const wasCancelled = useRef(order.status === "Cancelled");
   useEffect(() => {
-    if (!hasExpired || wasCancelled.current) return;
-    wasCancelled.current = true;
-    updatePlacedOrder(order.number, (o) => withStatus(o, "Cancelled", o.payBefore));
-  }, [hasExpired, order.number]);
+    if (secondsLeft === 0) cancelExpiredOrders();
+  }, [secondsLeft]);
 
   if (hasExpired) {
     return (

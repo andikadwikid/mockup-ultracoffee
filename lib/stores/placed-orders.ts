@@ -1,6 +1,6 @@
 "use client";
 
-import { PAYMENT_WINDOW_MS } from "@/lib/orders";
+import { PAYMENT_WINDOW_MS, withStatus } from "@/lib/orders";
 import { createLocalStore } from "@/lib/stores/local-store";
 import { toIsoDay } from "@/lib/format";
 import type { Address, CartLine, Customer, Order, OrderShipping } from "@/lib/types";
@@ -39,5 +39,16 @@ export function placeOrder(details: {
 export function updatePlacedOrder(number: string, update: (order: Order) => Order) {
   store.set((orders) =>
     orders.map((order) => (order.number === number ? update(order) : order)),
+  );
+}
+
+/** Stands in for the backend job that cancels orders nobody paid for. */
+export function cancelExpiredOrders() {
+  const now = Date.now();
+  const isExpired = (order: Order) =>
+    order.status === "Awaiting payment" && Date.parse(order.payBefore) <= now;
+  if (!store.get().some(isExpired)) return;
+  store.set((orders) =>
+    orders.map((order) => (isExpired(order) ? withStatus(order, "Cancelled", order.payBefore) : order)),
   );
 }

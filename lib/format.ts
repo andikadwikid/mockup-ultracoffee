@@ -25,6 +25,15 @@ export function formatWeight(grams: number) {
     : `${grams} g`;
 }
 
+/** Reads "250 g", "1 kg" or "1,5 kg". Returns null for anything else. */
+export function parseWeight(text: string) {
+  const match = /^\s*(\d+(?:[.,]\d+)?)\s*(g|gram|kg)\s*$/i.exec(text);
+  if (!match) return null;
+  const amount = Number(match[1].replace(",", "."));
+  const grams = Math.round(match[2].toLowerCase() === "kg" ? amount * 1000 : amount);
+  return grams > 0 ? grams : null;
+}
+
 /** Date parts in Jakarta time, the same on the server and in any browser. */
 function jakartaParts(iso: string) {
   const date = new Date(new Date(iso).getTime() + JAKARTA_OFFSET_MS);
@@ -61,6 +70,14 @@ export function formatDateTime(iso: string) {
 export function formatShortDateTime(iso: string) {
   const p = jakartaParts(iso);
   return `${p.day} ${p.month.slice(0, 3)} ${p.year}, ${p.time}`;
+}
+
+/** "Today, 15:42" or "Yesterday, 17:20", and the date for anything older. */
+export function formatRecent(iso: string, nowIso: string) {
+  const day = toIsoDay(iso);
+  if (day === toIsoDay(nowIso)) return `Today, ${formatTime(iso)}`;
+  const yesterday = new Date(Date.parse(nowIso) - 24 * 60 * 60 * 1000).toISOString();
+  return day === toIsoDay(yesterday) ? `Yesterday, ${formatTime(iso)}` : formatShortDateTime(iso);
 }
 
 export function pluralize(count: number, one: string, many = `${one}s`) {

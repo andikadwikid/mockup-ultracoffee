@@ -30,10 +30,8 @@ function Field({ label, error, errorId, className, children }: FieldProps & { er
   );
 }
 
-const errorProps = (error: FieldProps["error"], errorId: string) => ({
-  "aria-invalid": error ? true : undefined,
-  "aria-describedby": error ? errorId : undefined,
-});
+const errorProps = (error: FieldProps["error"], errorId: string) =>
+  error ? { "aria-invalid": true, "aria-describedby": errorId } : {};
 
 type TextFieldProps = Omit<ComponentProps<"input">, "className" | "prefix"> &
   FieldProps & { prefix?: string; suffix?: string };

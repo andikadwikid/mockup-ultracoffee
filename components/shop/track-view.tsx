@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition, type FormEvent } from "react";
+import { useEffect, useState, useTransition, type FormEvent } from "react";
 import { findOrder } from "@/app/(shop)/track/actions";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { CopyButton } from "@/components/ui/copy-button";
@@ -8,7 +8,7 @@ import { TextField } from "@/components/ui/field";
 import { cx } from "@/lib/cx";
 import { formatRupiah } from "@/lib/format";
 import { matchesOrder, paymentStatusOf, timelineOf, totalOf } from "@/lib/orders";
-import { usePlacedOrders } from "@/lib/stores/placed-orders";
+import { cancelExpiredOrders, usePlacedOrders } from "@/lib/stores/placed-orders";
 import type { Order, OrderStatus } from "@/lib/types";
 
 const headings: Record<OrderStatus, string> = {
@@ -35,6 +35,8 @@ export function TrackView({ initialNumber }: { initialNumber: string }) {
   const [contact, setContact] = useState("");
   const [search, setSearch] = useState<Search>({ status: "idle" });
   const [isSearching, startSearch] = useTransition();
+
+  useEffect(cancelExpiredOrders, []);
 
   // An order placed in this browser needs no check, and stays up to date.
   const placedHere = (wanted: string) => placedOrders.find((order) => order.number === wanted);

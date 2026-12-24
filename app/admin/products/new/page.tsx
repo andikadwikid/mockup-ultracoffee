@@ -1,0 +1,8 @@
+import type { Metadata } from "next";
+import { NewProductView } from "@/components/admin/product-editor";
+
+export const metadata: Metadata = { title: "Add product" };
+
+export default function NewProductPage() {
+  return <NewProductView />;
+}
